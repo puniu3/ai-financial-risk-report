@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
@@ -7,6 +7,147 @@
   <meta name="dcterms.date" content="2026-05-05" />
   <title>AI 産業の二次的金融リスク — 財務慣行による増幅メカニズム</title>
   <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -22,7 +163,7 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">:root {
+    <style type="text/css">:root {
 --fg: #1f1f1f;
 --fg-soft: #555;
 --bg: #fafaf7;
@@ -49,7 +190,6 @@ padding: 3rem 1.5rem 6rem;
 word-break: normal;
 overflow-wrap: anywhere;
 }
-
 header.title-block-header {
 border-bottom: 1px solid var(--border-strong);
 padding-bottom: 1.5rem;
@@ -85,7 +225,6 @@ text-decoration: none;
 border-bottom: 1px solid rgba(42, 94, 143, 0.3);
 }
 a:hover { border-bottom-color: var(--link); }
-
 code {
 font-family: "SF Mono", "Cascadia Code", "Consolas", "Menlo", monospace;
 font-size: 0.88em;
@@ -119,7 +258,6 @@ font-size: 0.95em;
 }
 blockquote p:first-child { margin-top: 0; }
 blockquote p:last-child { margin-bottom: 0; }
-
 table {
 border-collapse: collapse;
 width: 100%;
@@ -149,7 +287,6 @@ margin: 3em 0;
 }
 strong { color: #1a1a1a; }
 em { color: #3a2e1c; }
-
 .footnotes {
 margin-top: 4rem;
 padding-top: 1.5rem;
@@ -169,9 +306,7 @@ color: var(--accent);
 padding: 0 0.15em;
 }
 a.footnote-back { vertical-align: baseline; }
-
-em:first-of-type {  }
-
+em:first-of-type { }
 p code:not(pre code) { white-space: nowrap; }
 @media (max-width: 600px) {
 body { padding: 1.5rem 1rem 4rem; font-size: 15px; }
@@ -193,85 +328,79 @@ a { color: var(--fg); border-bottom: none; }
 財務慣行による増幅メカニズム</h1>
 <p class="date">2026-05-05</p>
 </header>
-<section id="ai-産業の二次的金融リスク" class="level1">
-<h1>AI 産業の二次的金融リスク</h1>
+<h1 id="ai-産業の二次的金融リスク">AI 産業の二次的金融リスク</h1>
 <p>— 財務慣行による増幅メカニズム —</p>
 <hr />
-<section id="概要-1-ページ" class="level2">
-<h2>概要 (1 ページ)</h2>
+<h2 id="概要-1-ページ">概要 (1 ページ)</h2>
 <p>本研究は、AI 産業の財務慣行が生む <strong>二次的リスク</strong>
-を扱う。 一次的リスク (AI 需要の伸び・AGI<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
-が来るか・モデル能力評価) は対象外。
+を扱う。 一次的リスク (AI 需要の伸び・汎用人工知能<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>が来るか・モデル能力評価) は対象外。
 扱うのは、産業内で広く行われている契約構造 — <strong>循環的取引<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></strong> や
-<strong>片側非対称な開示</strong> や <strong>銀行規制外の信用組成<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></strong> など — が、
-ショック時に標準的な企業リスクを超えて他者の財務諸表に伝播する経路。</p>
+<strong>片側非対称な開示</strong> や <strong>銀行規制外の信用組成<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></strong> など —
+が、ショック時に標準的な企業リスクを超えて他者の財務諸表に伝播する経路。</p>
 <p><strong>5 つの中心的観察:</strong></p>
 <ol type="1">
-<li><p><strong>NVIDIA → OpenAI $100B 出資 + 4-5M チップ供給契約</strong>
-は 1996-2002 期の <strong>Lucent vendor financing<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></strong> と構造同型の循環取引。 MIT
-教授が「kind of a wash<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>」、 Michael Burry が「suspicious
-revenue recognition… a picture of fraud, not a flywheel」 と公開批判、
-NVIDIA は 7 ページのアナリスト向け memo で公式反論。 [claim:A-01
-confirmed]</p></li>
-<li><p><strong>NVIDIA は FY2026 10-K<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> で top 2 直接顧客 =
-36%、 top 3 = 売掛金 (AR)<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> の 56%
-という構造的集中を本人開示</strong>。 加えて 「<strong>one AI research
-and deployment company</strong> が indirect channel で meaningful
-な売上を底上げ」 と、 OpenAI を間接顧客として literal 認識。 [claim:A-02
-refined]</p></li>
-<li><p><strong>AMD は OpenAI (2025-10) と Meta (2026-02) に同型の
-warrant<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> を発行</strong> (160M 株 / strike
-$0.01 / 6GW GPU 購入で full vesting / final tranche stock target $600 /
-5 年 expiry)。 hyperscaler 横展開のパターン再現。 一方 Meta は受領
-warrant を SEC filing で <strong>一切開示していない</strong> — vendor
-(AMD) と customer (Meta) の disclosure asymmetry が cluster monitoring
-の構造的盲点を生む。 [claim:A-03 confirmed, A-04 confirmed, C-03
-open]</p></li>
-<li><p><strong>Stargate JV ($500B 報道規模) は公表 14 ヶ月経過後も
-Oracle / SoftBank の SEC 開示に literal 不在</strong>。 Oracle
-は同じ持分法 note で Ampere Computing と TikTok USDS JV (15% 持分)
-を明示開示しているのに、 Stargate のみ無し。 「<strong>SEC
-監督届かない構造で進行中</strong>」 という新たな systemic monitoring
-gap。 [claim:C-01 refined, C-02 open]</p></li>
+<li><p><strong>NVIDIA → OpenAI 1,000 億ドル出資 + 400-500
+万チップ供給契約</strong> は 1996-2002 期の <strong>Lucent
+顧客向けファイナンス<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></strong> と構造同型の循環取引。MIT
+教授が「ある種の相殺<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>」、Michael Burry
+が「疑わしい収益認識……フライホイールではなく不正の絵図」と公開批判、NVIDIA
+は 7 ページのアナリスト向けメモで公式反論。 [主張:A-01 確定]</p></li>
+<li><p><strong>NVIDIA は 2026 年度 年次報告書<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> で
+直接顧客上位 2 社 = 36%、上位 3 社 = 売掛金<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>の
+56% という構造的集中を本人開示</strong>。加えて「<strong>ある AI
+研究・展開企業</strong>
+が間接チャネルで意味ある規模の売上を底上げしている」と、OpenAI
+を間接顧客として字義通り認識。 [主張:A-02 精緻化]</p></li>
+<li><p><strong>AMD は OpenAI (2025-10) と Meta (2026-02)
+に同型の新株予約権<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>を発行</strong> (1.6 億株 / 行使価格
+$0.01 / 6 GW 分の GPU 購入で完全権利確定 / 最終トランシェ株価目標 $600 /
+5 年満期)。ハイパースケーラーへの横展開のパターン再現。一方 Meta
+は受領した新株予約権を SEC 提出書類で
+<strong>一切開示していない</strong> — ベンダー (AMD) と顧客 (Meta)
+の開示非対称性がクラスター監視の構造的盲点を生む。 [主張:A-03 確定, A-04
+確定, C-03 未確定]</p></li>
+<li><p><strong>Stargate 合弁 (5,000 億ドル規模と報道) は公表 14
+ヶ月経過後も Oracle / SoftBank の SEC
+開示に字義通り完全不在</strong>。Oracle は同じ持分法注記内で Ampere
+Computing と TikTok USDS Joint Venture (15% 持分)
+を明示開示しているのに、Stargate のみ無し。「<strong>SEC
+監督が届かない構造で進行中</strong>」という新たなシステム監視ギャップ。
+[主張:C-01 精緻化, C-02 未確定]</p></li>
 <li><p><strong>米国コンピュータ機器投資 (BEA NIPA<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>) が
-2024Q1 → 2026Q1 で 2.3 倍</strong> に急増 (165B → 386B 年率)。
-このフロー減速 × 銀行規制外 private credit<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>
-のレバレッジ × passive index<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> 集中度 = 標準的
-dot-com バブル崩壊シナリオの伝播パスが揃っている。 [claim:E-01
-confirmed]</p></li>
+2024 年第 1 四半期 → 2026 年第 1 四半期で 2.3 倍</strong> に急増
+(年率換算 1,650 億ドル → 3,860 億ドル)。このフロー減速 ×
+銀行規制外プライベートクレジット<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>のレバレッジ ×
+パッシブ運用<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>の集中度 =
+標準的なドットコム崩壊シナリオの伝播経路が揃っている。 [主張:E-01
+確定]</p></li>
 </ol>
-<p>これらは個別には市場参加者・規制者・学界で観察されているが、
-<strong>一体として「どの程度に互いを増幅するか」を quantitatively
-評価した仕事は未だ少ない</strong>。 本研究は構造同型を 1996-2008
-の歴史比較 (Lucent / WorldCom / Cisco / 2008 SIV / SVB) で押さえ、
-EDGAR<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> 経由で principals の literal
-開示文言を直接 verbatim で確認した点で前進。</p>
+<p>これらは個別には市場参加者・規制者・学界で観察されているが、<strong>一体として「どの程度に互いを増幅するか」を定量的に評価した仕事は未だ少ない</strong>。本研究は構造同型を
+1996-2008 の歴史比較 (Lucent / WorldCom / Cisco / 2008 SIV / SVB)
+で押さえ、EDGAR<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>
+経由で当事者の字義通りの開示文言を直接確認した点で前進している。</p>
 <hr />
-</section>
-<section id="i.-序論-何を二次的リスクと呼ぶか" class="level2">
-<h2>I. 序論 — 何を「二次的リスク」と呼ぶか</h2>
-<section id="i.1-一次的リスクと二次的リスクの区別" class="level3">
-<h3>I.1 一次的リスクと二次的リスクの区別</h3>
-<p>AI 産業について論じる多くの言説は、 以下の
+<h2 id="i.-序論-何を二次的リスクと呼ぶか">I. 序論 —
+何を「二次的リスク」と呼ぶか</h2>
+<h3 id="i.1-一次的リスクと二次的リスクの区別">I.1
+一次的リスクと二次的リスクの区別</h3>
+<p>AI 産業について論じる多くの言説は、以下の
 <strong>一次的不確実性</strong> に焦点を当てる:</p>
 <ul>
-<li>AI は本当に productivity を上げるのか</li>
-<li>AGI は来るのか、 来るならいつか</li>
+<li>AI は本当に生産性を上げるのか</li>
+<li>汎用人工知能は来るのか、来るならいつか</li>
 <li>どのモデルが優越するか</li>
 <li>どの国が AI 競争に勝つか</li>
 </ul>
-<p>これらは本研究の対象外。 本研究の対象は <strong>二次的リスク</strong>
-— 個社レベルでは合理的に見える契約が集計されると
-<strong>相互依存度を著しく高めるよう設計されている</strong> 財務慣行と、
-そこから生じる伝播メカニズム。</p>
-<p>具体例: NVIDIA-OpenAI 出資が等価交換に見えても、 (a) NVIDIA の AR を
-OpenAI の買掛が支え、 (b) OpenAI の AP<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>
-を NVIDIA の出資が支え、 両 B/S の流動性が結ばれているなら、
-片方の流動性ショックがそのまま他方に波及する経路になる。 これは AI
-需要の不確実性とは別問題。</p>
-</section>
-<section id="i.2-5-軸の研究フレーム" class="level3">
-<h3>I.2 5 軸の研究フレーム</h3>
+<p>これらは本研究の対象外。本研究の対象は <strong>二次的リスク</strong>
+— 個社レベルでは合理的に見える契約が、集計されると
+<strong>相互依存度を著しく高めるよう設計されている</strong>
+財務慣行と、そこから生じる伝播メカニズム。</p>
+<p>具体例: NVIDIA-OpenAI の出資が等価交換に見えても、(a) NVIDIA
+の売掛金を OpenAI の買掛金が支え、(b) OpenAI の買掛金<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>を
+NVIDIA
+の出資が支え、両社のバランスシートの流動性が結ばれているなら、片方の流動性ショックがそのまま他方に波及する経路になる。これは
+AI 需要の不確実性とは別問題。</p>
+<h3 id="i.2-5-軸の研究フレーム">I.2 5 軸の研究フレーム</h3>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -294,11 +423,11 @@ OpenAI の買掛が支え、 (b) OpenAI の AP<a href="#fn13" class="footnote-re
 </tr>
 <tr class="odd">
 <td><strong>C_offbalance</strong> (オフバランス)</td>
-<td>SPV / JV / リース / コミット未認識負債・資産</td>
+<td>SPV / 合弁 / リース / コミットメント等の未認識負債・資産</td>
 </tr>
 <tr class="even">
 <td><strong>D_credit</strong> (信用)</td>
-<td>プライベートクレジット / インフラ ABS / 銀行与信</td>
+<td>プライベートクレジット / インフラ向け資産担保証券 / 銀行与信</td>
 </tr>
 <tr class="odd">
 <td><strong>E_secondary</strong> (波及)</td>
@@ -306,97 +435,94 @@ OpenAI の買掛が支え、 (b) OpenAI の AP<a href="#fn13" class="footnote-re
 </tr>
 </tbody>
 </table>
-</section>
-<section id="i.3-方法論-claim-crystallization-と-falsifiability" class="level3">
-<h3>I.3 方法論 — claim crystallization と falsifiability</h3>
-<p>本研究は <code>~/steroid/research/METHODOLOGY.md</code> に従い、
-各非自明な主張を <strong>個別 claim ファイル</strong> に晶出し、
-反証条件 (refuted by positive evidence / refuted by absence of evidence
-/ strengthened if X) を起票時に明示。 三角測量<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a>
-による検証 → status (open / confirmed / refined / refuted) → 引用は
-claim ID 経由 ([claim:A-01] 形式) で論理的依存を traceable に。</p>
-<p>最終 status (11 claims): confirmed 5 / refined 3 / open 3。
-一次資料は EDGAR (米 SEC 開示) と 議会公聴会 (govinfo) と FRED
-(米経済統計) を中心に triangulate。</p>
+<h3 id="i.3-方法論-主張の結晶化と反証可能性">I.3 方法論 —
+主張の結晶化と反証可能性</h3>
+<p>本研究は <code>~/steroid/research/METHODOLOGY.md</code>
+に従い、各非自明な主張を <strong>個別の主張ファイル</strong>
+に結晶化させ、反証条件 (積極的証拠による反証 / 不在による反証 /
+強化条件) を起票時に明示する。三角測量<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a>による検証 → 状態 (未確定 / 確定 /
+精緻化 / 却下) → 引用は主張 ID 経由 ([主張:A-01] 形式)
+で論理的依存をたどれるようにする。</p>
+<p>最終状態 (11 主張): 確定 5 / 精緻化 3 / 未確定 3。一次資料は EDGAR
+(米国 SEC 開示) と 議会公聴会 (govinfo) と FRED (米国経済統計)
+を中心に三角測量。</p>
 <hr />
-</section>
-</section>
-<section id="ii.-軸-a-循環的取引-vendor-financing-supplier-cum-investor" class="level2">
-<h2>II. 軸 A — 循環的取引 (vendor financing ×
-supplier-cum-investor)</h2>
-<section id="ii.1-nvidia-openai-100b-出資-2025-09-22-公表" class="level3">
-<h3>II.1 NVIDIA → OpenAI $100B 出資 (2025-09-22 公表)</h3>
-<p>NVIDIA は OpenAI に <strong>最大 $100B の cash equity 出資</strong>
-を、 OpenAI のインフラ deployment 進捗に紐付けて段階的に実行。 主要条件
-(Irish Times 2025-09-23 verbatim 確認):</p>
+<h2 id="ii.-軸-a-循環的取引-顧客向けファイナンス-サプライヤー兼投資家">II.
+軸 A — 循環的取引 (顧客向けファイナンス × サプライヤー兼投資家)</h2>
+<h3 id="ii.1-nvidia-openai-1000-億ドル出資-2025-09-22-公表">II.1 NVIDIA
+→ OpenAI 1,000 億ドル出資 (2025-09-22 公表)</h3>
+<p>NVIDIA は OpenAI に <strong>最大 1,000
+億ドルの現金による持分出資</strong> を、OpenAI
+のインフラ稼働進捗に紐付けて段階的に実行する。主要条件 (Irish Times
+2025-09-23 字義通りに確認):</p>
 <ul>
-<li><strong>$10B トランシェ</strong> ごとに OpenAI の <strong>1
+<li><strong>100 億ドルのトランシェ</strong> ごとに OpenAI の <strong>1
 GW</strong> インフラ稼働で実行</li>
-<li>計 <strong>10 GW</strong> 完成で <strong>$100B 全額 + 4-5M NVIDIA AI
-チップ</strong></li>
-<li>当初 $10B トランシェ = OpenAI 評価額 $500B 時点で約 2% equity
-stake</li>
-<li>2026 後半 deploy 開始の “Vera Rubin” 次世代チップが主力</li>
+<li>計 <strong>10 GW</strong> 完成で <strong>1,000 億ドル全額 + NVIDIA
+AI チップ 400-500 万個</strong></li>
+<li>当初 100 億ドルのトランシェ = OpenAI 評価額 5,000 億ドル時点で約 2%
+の持分</li>
+<li>2026 年後半にデプロイ開始予定の次世代チップ “Vera Rubin” が主力</li>
 </ul>
-<p>報道機関自身が「OpenAI’s chip purchases may be in part funded by
-Nvidia’s investment」 と循環構造を明示。 MIT スローン教授 Michael
-Cusumano は 「Nvidia is investing $100 billion in OpenAI stock and
-OpenAI is saying they are going to buy $100 billion or more of Nvidia
-chips」 「kind of a wash」 と評価。</p>
-<section id="ii.1.a-lucent-との構造同型" class="level4">
-<h4>II.1.a Lucent との構造同型</h4>
-<p>Lazonick &amp; March (2010) “The Rise and Demise of Lucent
-Technologies” の分析: - 1996 spinoff 時 $20B 売上、 1995-1999 で
-17%/year で倍増 - この成長の相当部分は <strong>vendor financing
-経由</strong> — Lucent が顧客 (CLEC<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a>, インターネット ISP)
-に自社設備調達のための金を貸し、 その金で Lucent 設備が売れた -
-2001-2003 dot-com crash で顧客が一斉デフォルト → Lucent の
-<strong>売掛・貸付債権が同時に焦げる</strong> - 2006 Alcatel
+<p>報道機関自身が「OpenAI のチップ購入の一部は NVIDIA
+の投資によって資金供給される可能性がある」と循環構造を明示している。MIT
+スローン経営大学院教授の Michael Cusumano は「NVIDIA は OpenAI 株に
+1,000 億ドルを投資し、OpenAI は NVIDIA のチップを 1,000
+億ドル以上購入すると言っている」「ある種の相殺だ」と評している。</p>
+<h4 id="ii.1.a-lucent-との構造同型">II.1.a Lucent との構造同型</h4>
+<p>Lazonick &amp; March (2010) “Lucent Technologies の興亡” の分析: -
+1996 年スピンオフ時の売上 200 億ドル、1995-1999 年は年率 17% で倍増 -
+この成長の相当部分は <strong>顧客向けファイナンス経由</strong> — Lucent
+が顧客 (新興地域電話事業者 CLEC<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a>、インターネット ISP)
+に自社設備調達のための資金を貸し、その資金で Lucent 設備が売れた -
+2001-2003 年のドットコム崩壊で顧客が一斉デフォルト → Lucent の
+<strong>売掛金と貸付債権が同時に焦げ付いた</strong> - 2006 年に Alcatel
 に吸収されて消滅</p>
-<p>NVIDIA-OpenAI は <strong>会計帰結の点で構造同型</strong>: 1. NVIDIA
-の P/L で 「OpenAI 売上」 として認識される金額の相当部分は、 NVIDIA
-自身の出資金が OpenAI の現預金経由で戻ってきた循環キャッシュ 2. NVIDIA
-の B/S では <strong>出資 (投資勘定) と売掛 (AR) が同時に膨らむ</strong>
-3. OpenAI 側に流動性ストレスが起きると、 NVIDIA は (a) 売掛の貸倒 と (b)
+<p>NVIDIA-OpenAI は <strong>会計上の帰結の点で構造同型</strong>: 1.
+NVIDIA の損益計算書上で「OpenAI
+売上」として認識される金額の相当部分は、NVIDIA 自身の出資金が OpenAI
+の現預金経由で戻ってきた循環キャッシュ 2. NVIDIA のバランスシートでは
+<strong>出資 (投資勘定) と売掛金が同時に膨らむ</strong> 3. OpenAI
+側に流動性ストレスが起きると、NVIDIA は (a) 売掛金の貸倒 と (b)
 出資の減損 を <strong>同時計上</strong> で損失を二重に被る</p>
-<p>[claim:A-01 confirmed, high confidence]</p>
-</section>
-<section id="ii.1.b-公開論争-burry-vs-nvidia" class="level4">
-<h4>II.1.b 公開論争 — Burry vs NVIDIA</h4>
-<p>A-01 の主張は、 単に研究者の解釈ではなく
+<p>[主張:A-01 確定, 高信頼度]</p>
+<h4 id="ii.1.b-公開論争-burry-対-nvidia">II.1.b 公開論争 — Burry 対
+NVIDIA</h4>
+<p>主張 A-01 は、単に研究者の解釈ではなく
 <strong>公開論争として確立</strong> している:</p>
-<p><strong>2025-11 末、 NVIDIA Q3 FY2026 決算直後の Michael Burry の
-verbatim post</strong> (元 Scion Capital、 映画 “The Big Short”
-のモデル): &gt; “Every company listed below has <strong>suspicious
-revenue recognition</strong>. The actual chart with ALL the
-give-and-take deals would be unreadable. The future will regard this
-<strong>a picture of fraud, not a flywheel</strong>.”</p>
-<p>(Bloomberg 由来の chart “How Nvidia and OpenAI Fuel the AI Money
-Machine” を共有しつつ。)</p>
-<p><strong>TechCrunch 2025-11-27 の要約</strong>: AI customers are
-“<strong>funded by their dealers</strong>”。 Burry は同時期に Substack
-“Cassandra Unchained” を 9 万人購読で立上、 SEC 登録 advisor からは
-deregister 済 (= 規制制約から自由な独立論評者として活動)。</p>
-<p><strong>NVIDIA 公式反論</strong> (~2025-11 末): 7 ページの memo を
-Wall Street アナリストに配布、 Burry の SBC<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a>
-dilution 計算 ($112.5B) は ~$20B 過大、 RSU<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a>
-税の混入と指摘。 Burry は分析を維持。</p>
-<p><strong>2026-03 の Burry 第 2 弾</strong>: NVIDIA が <strong>$150M
-を支払って AMD を Stargate Abilene project から排除</strong>、
-「<strong>It is mafia-like and should be an antitrust case</strong>」 と
-verbatim。 これは antitrust 寄りで A-01 への間接強化。</p>
-<p>→ <strong>claim A-01 は「contested confirmed」</strong>。
-公開論争の対象として確立しており、 そのこと自体が A-01 が arbitrary
-な解釈ではない signal。 一方 NVIDIA の公式反論を sources_negative
-に明示計上することで confirmation bias を避ける。</p>
-</section>
-</section>
-<section id="ii.2-amd-openai-warrant-2025-10-05-と-amd-meta-warrant-2026-02-23" class="level3">
-<h3>II.2 AMD-OpenAI warrant (2025-10-05) と AMD-Meta warrant
+<p><strong>2025 年 11 月末、NVIDIA の 2026 年度第 3 四半期決算直後の
+Michael Burry の投稿</strong> (元 Scion
+Capital、映画『マネー・ショート』のモデル): &gt;
+「以下に挙げた全ての企業は <strong>疑わしい収益認識</strong>
+を行っている。実際の give-and-take
+取引を全て描いたチャートは判読不能になるだろう。将来この光景は
+<strong>フライホイールではなく不正の絵図</strong> とみなされる」</p>
+<p>(Bloomberg 由来のチャート「How Nvidia and OpenAI Fuel the AI Money
+Machine」を共有しつつ。)</p>
+<p><strong>TechCrunch 2025-11-27 の要約</strong>: AI
+顧客は「<strong>ディーラーによって資金供給されている</strong>」。Burry
+は同時期に Substack 「Cassandra Unchained」を 9 万人購読で立ち上げ、SEC
+登録投資顧問からは登録抹消済 (=
+規制制約から自由な独立論評者として活動)。</p>
+<p><strong>NVIDIA 公式反論</strong> (2025 年 11 月末頃): 7
+ページのメモを Wall Street アナリストに配布、Burry の株式報酬 (SBC<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a>) の希薄化計算 (1,125 億ドル) は約
+200 億ドル過大、譲渡制限付株式 (RSU<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a>)
+の税金が混入していると指摘。Burry は分析を維持。</p>
+<p><strong>2026-03 の Burry 第 2 弾</strong>: NVIDIA が <strong>1.5
+億ドルを支払って AMD を Stargate Abilene
+プロジェクトから排除した</strong>
+とし、「<strong>マフィア的であり、独占禁止法違反事案であるべきだ</strong>」と公言。これは独占禁止寄りで
+A-01 を間接的に強化する。</p>
+<p>→ <strong>主張 A-01
+は「論争中の確定」</strong>。公開論争の対象として確立しており、そのこと自体が
+A-01 が恣意的な解釈ではないというシグナル。一方 NVIDIA
+の公式反論を「反対側の出典」として明示計上することで確証バイアスを避ける。</p>
+<h3 id="ii.2-amd-openai-新株予約権-2025-10-05-と-amd-meta-新株予約権-2026-02-23">II.2
+AMD-OpenAI 新株予約権 (2025-10-05) と AMD-Meta 新株予約権
 (2026-02-23)</h3>
-<section id="ii.2.a-8-k-の-verbatim-比較-同型構造の-literal-確認" class="level4">
-<h4>II.2.a 8-K の verbatim 比較 — 同型構造の literal 確認</h4>
-<p>両取引の SEC 8-K を edgar 経由で取得し side-by-side 比較:</p>
+<h4 id="ii.2.a-8-k-字義比較-同型構造の確認">II.2.a 8-K 字義比較 —
+同型構造の確認</h4>
+<p>両取引の SEC 8-K を edgar 経由で取得し横並び比較:</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -406,7 +532,7 @@ verbatim。 これは antitrust 寄りで A-01 への間接強化。</p>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Parameter</th>
+<th>パラメータ</th>
 <th>AMD-OpenAI (2025-10-05)</th>
 <th>AMD-Meta (2026-02-23)</th>
 <th>同型?</th>
@@ -414,234 +540,218 @@ verbatim。 これは antitrust 寄りで A-01 への間接強化。</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Warrant Shares</td>
-<td>160 million</td>
-<td>160 million</td>
+<td>新株予約権の対象株数</td>
+<td>1.6 億株</td>
+<td>1.6 億株</td>
 <td>✅ 完全一致</td>
 </tr>
 <tr class="even">
-<td>Exercise price</td>
-<td>$0.01 / share</td>
-<td>$0.01 / share</td>
+<td>行使価格</td>
+<td>$0.01 / 株</td>
+<td>$0.01 / 株</td>
 <td>✅ 完全一致</td>
 </tr>
 <tr class="odd">
-<td>Initial tranche commitment</td>
+<td>初回トランシェのコミットメント</td>
 <td>1 GW (MI450<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a>)</td>
 <td>1 GW (Instinct)</td>
 <td>✅ 一致</td>
 </tr>
 <tr class="even">
-<td>Full vesting threshold</td>
+<td>完全権利確定の閾値</td>
 <td>6 GW</td>
 <td>6 GW</td>
 <td>✅ 完全一致</td>
 </tr>
 <tr class="odd">
-<td>Final tranche stock price target</td>
+<td>最終トランシェ株価目標</td>
 <td>$600</td>
 <td>$600</td>
 <td>✅ 完全一致</td>
 </tr>
 <tr class="even">
-<td>Expiration</td>
+<td>満期</td>
 <td>2030-10-05</td>
 <td>2031-02-23</td>
-<td>(発行日基点 5 年)</td>
+<td>(発行日から 5 年)</td>
 </tr>
 <tr class="odd">
-<td>Counterparty</td>
+<td>相手方</td>
 <td>OpenAI OpCo, LLC</td>
 <td>Meta Platforms, Inc.</td>
-<td>(entity 形態)</td>
+<td>(法人形態の差)</td>
 </tr>
 <tr class="even">
-<td>Master Purchase Agreement</td>
-<td>New (Oct 2025)</td>
-<td>Amendment to May 2023 MPA</td>
+<td>マスター購買契約</td>
+<td>新規 (2025 年 10 月)</td>
+<td>2023 年 5 月 MPA の修正</td>
 <td>(Meta は既存顧客)</td>
 </tr>
 <tr class="odd">
-<td>8-K Item composition</td>
+<td>8-K の項目構成</td>
 <td>1.01 + 3.02 + 7.01 + 9.01</td>
 <td>1.01 + 3.02 + 7.01 + 9.01</td>
 <td>✅ 完全一致</td>
 </tr>
 </tbody>
 </table>
-<p><strong>8-K Item 1.01<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> + Item 3.02<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></strong> の組合せは、 「Material
-Definitive Agreement の発効と同時に Unregistered Equity を発行した」 と
-SEC 開示 framework が認識する標準コード。 両 deal が <strong>完全に同じ
-Item 構成</strong> = 同種の取引と SEC 自身が分類している。</p>
-<p>核心パラメータが完全に同一であることから、
-「<strong>同じテンプレートをコピーした取引</strong>」 と判断可能。
-hyperscaler 横展開のパターン再現を literal 確認。</p>
-<p>[claim:A-03 confirmed, A-04 confirmed, both high confidence]</p>
-</section>
-<section id="ii.2.b-amd-10-k-の-warrant-accounting-policy-verbatim" class="level4">
-<h4>II.2.b AMD 10-K の warrant accounting policy (verbatim)</h4>
-<p>AMD FY2025 10-K (filed 2026-02-04) の Stockholders’ Equity Note:</p>
+<p><strong>8-K Item 1.01<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> + Item 3.02<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></strong>
+の組み合わせは、「重要な確定契約の発効と同時に未登録の持分証券を発行した」と
+SEC 開示フレームワークが認識する標準コード。両取引が <strong>完全に同じ
+Item 構成</strong> = SEC 自身が同種の取引と分類していることになる。</p>
+<p>核心パラメータが完全に同一であることから、「<strong>同じテンプレートをコピーした取引</strong>」と判断可能。ハイパースケーラーへの横展開のパターン再現を字義通り確認。</p>
+<p>[主張:A-03 確定, A-04 確定, いずれも高信頼度]</p>
+<h4 id="ii.2.b-amd-年次報告書における新株予約権の会計方針">II.2.b AMD
+年次報告書における新株予約権の会計方針</h4>
+<p>AMD の 2025 年度 年次報告書 (2026-02-04 提出) の株主資本注記:</p>
 <blockquote>
-<p>“<strong>None of the warrant shares had met the vesting or exercise
-conditions</strong> as of December 27, 2025 and the issuance of the
-warrant <strong>had no impact to the Company’s financial
-statements</strong> for the year ended December 27, 2025. The Company
-will account for the warrant shares as a <strong>liability</strong>
-until certain conditions for <strong>equity classification</strong> are
-satisfied.”</p>
+<p>「<strong>新株予約権の対象株式はいずれも、2025 年 12 月 27
+日時点で権利確定または行使条件を満たしていない</strong>。本新株予約権の発行は、2025
+年 12 月 27 日終了事業年度の
+<strong>当社財務諸表に影響を与えていない</strong>。当社は本新株予約権の対象株式について、<strong>持分分類</strong>
+の条件が満たされるまで <strong>負債</strong> として会計処理する」</p>
 </blockquote>
-<p>つまり vendor (AMD) 側でも warrant は 3 段階で B/S に出現する: 1.
-発行時 = <strong>完全 off-balance-sheet</strong>、 P&amp;L 影響なし 2.
-Vesting 進行 → <strong>liability classification</strong><a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a>
-(B/S に部分的出現) 3. Equity classification 条件成立 →
-<strong>stockholders’ equity 振替</strong><a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a>
-(株主資本に最終移動)</p>
-<p>= warrant は <strong>段階的 onboarding</strong> 構造。 これは A-03
-(循環) と C-01 (オフバランス) の
+<p>つまりベンダー (AMD) 側でも新株予約権はバランスシートに 3
+段階で出現する: 1. 発行時 =
+<strong>完全にオフバランス</strong>、損益への影響なし 2. 権利確定の進行
+→ <strong>負債分類<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a></strong>
+(バランスシートに部分的に出現) 3. 持分分類条件の成立 →
+<strong>株主資本への振替<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></strong>
+(株主資本へ最終移動)</p>
+<p>= 新株予約権は <strong>段階的なオンボーディング</strong> 構造。これは
+A-03 (循環) と C-01 (オフバランス) の
 <strong>両方の性質を併せ持つハイブリッド負債</strong>。</p>
-</section>
-</section>
-<section id="ii.3-軸-a-の合成的含意" class="level3">
-<h3>II.3 軸 A の合成的含意</h3>
+<h3 id="ii.3-軸-a-の合成的含意">II.3 軸 A の合成的含意</h3>
 <p>軸 A の 4 主張 (A-01, A-02, A-03, A-04) は次の重ね合わせを構成:</p>
 <ul>
-<li><strong>NVIDIA は OpenAI に $100B cash equity</strong> を供給
-(A-01)</li>
-<li><strong>AMD は OpenAI と Meta それぞれに 160M-share warrant</strong>
-を供給 (A-03, A-04)</li>
-<li><strong>NVIDIA datacenter 売上の 36% は top 2 直接顧客 (=
-hyperscaler)、 加えて OpenAI が indirect channel で底上げ</strong>
+<li><strong>NVIDIA は OpenAI に 1,000 億ドルの現金による持分</strong>
+を供給 (A-01)</li>
+<li><strong>AMD は OpenAI と Meta それぞれに 1.6
+億株の新株予約権</strong> を供給 (A-03, A-04)</li>
+<li><strong>NVIDIA データセンター売上の 36% は直接顧客上位 2 社 (=
+ハイパースケーラー)、加えて OpenAI が間接チャネルで底上げ</strong>
 (A-02)</li>
 </ul>
-<p>→ チップ vendor 2 社が hyperscaler/AI lab に対して
-<strong>資本性キャピタル (cash equity または warrant)</strong>
-を供与しつつ、 売上の集中を 高めている。
-これは個社最適の合理的戦略だが、 <strong>集計するとサプライヤー →
-顧客の資本フローが、 顧客 → サプライヤーの売上フローと相殺関係</strong>
-に。 ストレス時の流動性伝播パスが構造的に完成している。</p>
+<p>→ チップベンダー 2 社がハイパースケーラー / AI ラボに対して
+<strong>資本性キャピタル (現金持分または新株予約権)</strong>
+を供与しつつ、売上の集中を高めている。これは個社最適の合理的戦略だが、<strong>集計するとサプライヤー
+→ 顧客の資本フローが、顧客 → サプライヤーの売上フローと相殺関係</strong>
+になる。ストレス時の流動性伝播経路が構造的に完成している。</p>
 <hr />
-</section>
-</section>
-<section id="iii.-軸-b-集中-single-cluster-concentration" class="level2">
-<h2>III. 軸 B — 集中 (single-cluster concentration)</h2>
-<section id="iii.1-nvidia-datacenter-売上集中-数値確定" class="level3">
-<h3>III.1 NVIDIA datacenter 売上集中 — 数値確定</h3>
-<p>NVIDIA FY2026 10-K (<code>0001045810-26-000021</code>, filed
-2026-02-25, period 2026-01-25) の verbatim 開示:</p>
+<h2 id="iii.-軸-b-集中-単一クラスターへの集中">III. 軸 B — 集中
+(単一クラスターへの集中)</h2>
+<h3 id="iii.1-nvidia-データセンター売上の集中-数値確定">III.1 NVIDIA
+データセンター売上の集中 — 数値確定</h3>
+<p>NVIDIA 2026 年度 年次報告書 (受理番号
+<code>0001045810-26-000021</code>、2026-02-25 提出、対象期間 2026-01-25)
+の字義通りの開示:</p>
 <blockquote>
-<p>“For fiscal year 2026, sales to one direct customer represented
-<strong>22% of total revenue</strong> and sales to another direct
-customer represented <strong>14% of total revenue</strong>, all of which
-were primarily attributable to the Compute &amp; Networking
-segment.”</p>
+<p>「2026 会計年度において、ある直接顧客 1 社への売上は
+<strong>総売上高の 22%</strong>、別の直接顧客 1 社への売上は
+<strong>総売上高の 14%</strong> を占め、いずれも主に Compute &amp;
+Networking セグメントに帰属する」</p>
 </blockquote>
 <blockquote>
-<p>“Three direct customers accounted for <strong>25%, 18%, and
-13%</strong> of our accounts receivable balance as of January 25,
-2026.”</p>
+<p>「2026 年 1 月 25 日時点で、3
+つの直接顧客が当社の売掛金残高のそれぞれ <strong>25%、18%、13%</strong>
+を占めた」</p>
 </blockquote>
-<p>集中度の経年推移: - FY2024: 13% 単独 1 社 - FY2025: 12% + 11% + 11% =
-34% - <strong>FY2026: 22% + 14% = 36%</strong> (top 2 だけで)</p>
-<p>→ <strong>集中度は加速的上昇</strong>。 加えて AR の 56% が top 3
-に集中 (revenue 集中度より高い)。 加えて NVIDIA 自身が 「one <strong>AI
-research and deployment company</strong> contributed to a meaningful
-amount of our revenue purchasing cloud services from our customers」 と
-OpenAI を明示しないまま indirect customer として認識。</p>
-<p>[claim:A-02 refined]</p>
-</section>
-<section id="iii.2-frontier-model-lab-の-hyperscaler-4-社依存" class="level3">
-<h3>III.2 Frontier model lab の hyperscaler 4 社依存</h3>
-<p>主要 frontier model lab 5 社全てが hyperscaler 4 社のいずれかから
-equity / compute / GTM<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> のセットを受領:</p>
+<p>集中度の推移: - 2024 年度: 単独 1 社で 13% - 2025 年度: 12% + 11% +
+11% = 34% - <strong>2026 年度: 22% + 14% = 36%</strong> (上位 2
+社のみで)</p>
+<p>→ <strong>集中度は加速的に上昇</strong>。加えて売掛金の 56% が上位 3
+社に集中 (売上集中度より高い)。さらに NVIDIA 自身が「<strong>ある AI
+研究・展開企業</strong>
+が当社顧客からクラウドサービスを購入することで、当社の売上に意味ある規模で寄与した」と
+OpenAI を明示しないまま間接顧客として認識している。</p>
+<p>[主張:A-02 精緻化]</p>
+<h3 id="iii.2-フロンティアモデルラボのハイパースケーラー-4-社依存">III.2
+フロンティアモデルラボのハイパースケーラー 4 社依存</h3>
+<p>主要なフロンティアモデルラボ 5 社全てが、ハイパースケーラー 4
+社のいずれかから持分 / 計算資源 / 販売チャネル<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a>のセットを受領している:</p>
 <ul>
-<li><strong>OpenAI</strong> ↔︎ Microsoft (compute exclusive, equity)、
-NVIDIA ($100B equity)</li>
-<li><strong>Anthropic</strong> ↔︎ Amazon ($4B equity, AWS Trainium /
-Inferentia 提携) + Google (出資、 TPU 利用)</li>
+<li><strong>OpenAI</strong> ↔︎ Microsoft (計算資源排他、持分)、NVIDIA
+(1,000 億ドル持分)</li>
+<li><strong>Anthropic</strong> ↔︎ Amazon (40 億ドル持分、AWS Trainium /
+Inferentia 提携) + Google (出資、TPU 利用)</li>
 <li><strong>Mistral</strong> ↔︎ Microsoft (Azure 提携)</li>
-<li><strong>Cohere</strong> ↔︎ Oracle (compute / GTM)</li>
-<li><strong>xAI</strong> ↔︎ Tesla / X (Musk 系) + Saudi 系資本
+<li><strong>Cohere</strong> ↔︎ Oracle (計算資源 / 販売チャネル)</li>
+<li><strong>xAI</strong> ↔︎ Tesla / X (Musk 系) + サウジアラビア系資本
 (相対的に独立)</li>
 </ul>
-<p>公的承認: 上院公聴会 CHRG-119shrg61426 (2025-05-08 「Winning the AI
-Race」) に <strong>Sam Altman (OpenAI) / Lisa Su (AMD) / Michael
-Intrator (CoreWeave) / Brad Smith (Microsoft)</strong> の 4 CEO が同席。
-米国 AI 産業の戦略中枢が少数 entity に集中している公的承認。</p>
-<p>加えて Intrator が宣誓証言で <strong>「complex and fragile ecosystem
-across supply chain, energy, financing, and technology
-partnerships」</strong> と、 cluster 自体を「fragile」と認知。</p>
-<p>[claim:B-01 confirmed]</p>
-</section>
-<section id="iii.3-三角循環の構造-公的記録による再構成" class="level3">
-<h3>III.3 三角循環の構造 — 公的記録による再構成</h3>
-<p>CoreWeave CEO Intrator の prepared statement (CHRG-119shrg61426)
-verbatim:</p>
+<p>公的承認: 上院公聴会 CHRG-119shrg61426 (2025-05-08「AI
+競争を制する」) に <strong>Sam Altman (OpenAI) / Lisa Su (AMD) / Michael
+Intrator (CoreWeave) / Brad Smith (Microsoft)</strong> の 4 CEO
+が同席。米国 AI
+産業の戦略中枢が少数の事業体に集中していることへの公的承認である。</p>
+<p>加えて Intrator
+が宣誓証言で「<strong>サプライチェーン・エネルギー・ファイナンス・技術提携にまたがる複雑かつ脆弱なエコシステム</strong>」と、クラスター自体を「脆弱」と認知している。</p>
+<p>[主張:B-01 確定]</p>
+<h3 id="iii.3-三角循環の構造-公的記録による再構成">III.3 三角循環の構造
+— 公的記録による再構成</h3>
+<p>CoreWeave CEO の Intrator が用意した陳述書 (CHRG-119shrg61426)
+の字義通りの引用:</p>
 <blockquote>
-<p>“We also support OpenAI — <strong>our strategic deal of nearly
-$12B</strong> provides compute capacity for training and delivering its
-latest models at scale to its hundreds of millions of users around the
-world.”</p>
+<p>「当社はまた OpenAI を支援している — <strong>約 120
+億ドルに及ぶ戦略提携</strong>
+により、世界中の数億人のユーザーに対し、最新モデルの学習と大規模配信のための計算能力を提供している」</p>
 </blockquote>
-<p>これと NVIDIA → CoreWeave 出資 / NVIDIA → OpenAI $100B 出資 (A-01)
-を組合わせると、 三角循環が公的記録に完備:</p>
+<p>これと NVIDIA → CoreWeave 出資 / NVIDIA → OpenAI 1,000 億ドル出資
+(A-01) を組み合わせると、三角循環が公的記録上で完備する:</p>
 <pre><code>NVIDIA ──── 出資 ──→ CoreWeave
    │                    │
-   │                    │  $12B compute deal
+   │                    │  120 億ドル計算資源契約
    │                    ↓
-   └───── $100B 出資 ──→ OpenAI
-                       (CoreWeave からも compute)</code></pre>
-<p>3 辺すべてが SEC 開示 / 議会証言 / 報道のいずれかで literal
-に確認可能。</p>
+   └─── 1,000 億ドル出資 ──→ OpenAI
+                       (CoreWeave からも計算資源)</code></pre>
+<p>3 辺すべてが SEC 開示 / 議会証言 /
+報道のいずれかで字義通り確認可能。</p>
 <hr />
-</section>
-</section>
-<section id="iv.-軸-c-オフバランス開示ギャップ-3-階層" class="level2">
-<h2>IV. 軸 C — オフバランス・開示ギャップ (3 階層)</h2>
-<p>軸 C は SEC filing 経由で AI cluster の完全な commitment
-像を再構成できない構造的盲点を 3 種で定義する:</p>
-<section id="iv.1-c-01-spvjv-のオフバランス性" class="level3">
-<h3>IV.1 C-01 — SPV/JV のオフバランス性</h3>
-<p>連結対象から外す形のオフバランス。 古典的なオフバランス概念。 例:
-Stargate JV ($500B 規模) は出資者 4 社 (OpenAI / Oracle / SoftBank /
-MGX) が個別に持分法<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a>・公正価値で計上、
-連結対象に入る範囲が出資比率により異なる。 4 社の 10-K
-を合算しても全体が表現されない。</p>
-<p>[claim:C-01 refined]</p>
-</section>
-<section id="iv.2-c-02-sec-開示当事者の-literal-欠落" class="level3">
-<h3>IV.2 C-02 — SEC 開示当事者の literal 欠落</h3>
-<p>更に深い問題 — Stargate JV は 公表 (2025-01-21) 14 ヶ月後 (2026-03
-時点) でも <strong>principals の SEC 開示に literal
-完全不在</strong>:</p>
-<pre><code>Oracle 10-K FY2025 (filed 2025-06-18):     &quot;Stargate&quot; 0 hits
-Oracle 10-Q FY2026 Q3 (filed 2026-03-11):  &quot;Stargate&quot; 0 hits
-Oracle 8-K (2024-2026 全件):                 &quot;Stargate&quot; 0 hits
-edgar search &quot;Stargate&quot; --form 10-K 全件:    5 hits 全て無関係 entity</code></pre>
-<p>決定的非対称 — Oracle FY2026 Q3 10-Q の同じ non-marketable equity
-note で、 <strong>Ampere Computing と TikTok USDS Joint Venture LLC (15%
-持分法)</strong> は明示開示しているのに、 Stargate のみ無し:</p>
+<h2 id="iv.-軸-c-オフバランス開示ギャップ-3-階層">IV. 軸 C —
+オフバランス・開示ギャップ (3 階層)</h2>
+<p>軸 C は SEC 提出書類経由で AI
+クラスターの完全なコミットメント像を再構成できない構造的盲点を 3
+種で定義する:</p>
+<h3 id="iv.1-c-01-spv-合弁のオフバランス性">IV.1 C-01 — SPV /
+合弁のオフバランス性</h3>
+<p>連結対象から外す形のオフバランス。古典的なオフバランス概念。例:
+Stargate 合弁 (5,000 億ドル規模) は出資者 4 社 (OpenAI / Oracle /
+SoftBank / MGX) が個別に持分法<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a>・公正価値で計上、連結対象に入る範囲が出資比率により異なる。4
+社の年次報告書を合算しても全体像が表現されない。</p>
+<p>[主張:C-01 精緻化]</p>
+<h3 id="iv.2-c-02-sec-開示当事者の字義通りの欠落">IV.2 C-02 — SEC
+開示当事者の字義通りの欠落</h3>
+<p>更に深い問題 — Stargate 合弁は公表 (2025-01-21) から 14 ヶ月後
+(2026-03 時点) でも <strong>当事者の SEC
+開示に字義通り完全に不在</strong>:</p>
+<pre><code>Oracle 2025 年度 年次報告書 (2025-06-18 提出):     &quot;Stargate&quot; 0 件
+Oracle 2026 年度 第 3 四半期報告書 (2026-03-11):    &quot;Stargate&quot; 0 件
+Oracle 8-K (2024-2026 全件):                       &quot;Stargate&quot; 0 件
+edgar search &quot;Stargate&quot; --form 10-K 全件:           5 件 全て無関係事業体</code></pre>
+<p>決定的な非対称 — Oracle 2026 年度第 3
+四半期報告書の同じ非市場性持分の注記内で、<strong>Ampere Computing と
+TikTok USDS Joint Venture LLC (15% 持分法投資先)</strong>
+は明示開示されているのに、Stargate のみ無し:</p>
 <blockquote>
-<p>“The substantial majority of the non-marketable investments we held
-as of February 28, 2026 were with <strong>TikTok USDS Joint Venture LLC,
-an equity method investee in which we have an ownership interest of
-15%</strong>.”</p>
+<p>「2026 年 2 月 28
+日時点で当社が保有する非市場性投資の大部分は、<strong>当社が 15%
+の持分を保有する持分法投資先である TikTok USDS Joint Venture
+LLC</strong> に対するものであった」</p>
 </blockquote>
-<p>ありえる読み: 1. Stargate は contractual commitment が薄く SEC
-開示閾値に達していない (= “$500B” は <strong>aspirational
-target</strong>) 2. Stargate は別 entity (e.g. SB Energy / OpenAI
-子会社) を介して structured されており、 Oracle 直接の equity holding
-ではない 3. 将来 (FY2026 通期 / FY2027) で disclosure が発生するが、
-まだ計上の引き金に至っていない</p>
-<p>→ いずれにせよ、 <strong>報道された $500B が SEC
-監督の届かない構造で進行中</strong>。 公開市場ベースでの早期警告 signal
-が原理的に出にくい。</p>
-<p>[claim:C-02 open, medium-high confidence]</p>
-</section>
-<section id="iv.3-c-03-warrant-as-currency-の片側非対称開示" class="level3">
-<h3>IV.3 C-03 — warrant-as-currency の片側非対称開示</h3>
-<p>最も subtle な gap。 取引が成立済・実行中・両当事者間で binding
-なのに、 SEC filing 上は片側 (vendor) からしか可視。</p>
-<p>実証 — AMD-Meta warrant (2026-02-23, A-04 confirmed):</p>
+<p>ありえる読み: 1. Stargate は契約上のコミットメントが薄く、SEC
+開示の閾値に達していない (= 「5,000 億ドル」 は <strong>目標値</strong>)
+2. Stargate は別事業体 (例: SB Energy / OpenAI 子会社)
+を介して仕組まれており、Oracle 直接の持分保有ではない 3. 将来 (2026
+年度通期 / 2027 年度)
+で開示が発生するが、まだ計上のトリガーに至っていない</p>
+<p>→ いずれにせよ、<strong>報道された 5,000 億ドルが SEC
+監督の届かない構造で進行中</strong>。公開市場ベースでの早期警告シグナルが原理的に出にくい。</p>
+<p>[主張:C-02 未確定, 中-高信頼度]</p>
+<h3 id="iv.3-c-03-通貨としての新株予約権の片側非対称開示">IV.3 C-03 —
+通貨としての新株予約権の片側非対称開示</h3>
+<p>最も微妙なギャップ。取引が成立済・実行中・両当事者間で拘束力ありなのに、SEC
+提出書類上は片側 (ベンダー) からしか可視。</p>
+<p>実証 — AMD-Meta 新株予約権 (2026-02-23, A-04 確定):</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -655,220 +765,216 @@ target</strong>) 2. Stargate は別 entity (e.g. SB Energy / OpenAI
 </thead>
 <tbody>
 <tr class="odd">
-<td>AMD (vendor / issuer)</td>
-<td>8-K Item 1.01 + 3.02 で強制開示、 次期 10-Q で accounting policy
-literal 開示予定</td>
+<td>AMD (ベンダー / 発行者)</td>
+<td>8-K Item 1.01 + 3.02 で強制開示、次期 10-Q
+で会計方針を字義通り開示予定</td>
 </tr>
 <tr class="even">
-<td>Meta (customer / recipient)</td>
-<td><strong>Q1 2026 10-Q (filed 2026-04-30, period 2026-03-31 = deal 後)
-に AMD / warrant / Instinct で literal 0 hits</strong> (4992 行 plain
-text 全走査確認)、 8-K も AMD deal 関連 0 件</td>
+<td>Meta (顧客 / 受領者)</td>
+<td><strong>2026 年第 1 四半期 10-Q (2026-04-30 提出、対象期間
+2026-03-31 = 取引後) に AMD / warrant / Instinct で字義通り 0
+件</strong> (4992 行のプレーンテキスト全走査で確認)、8-K も AMD 取引関連
+0 件</td>
 </tr>
 </tbody>
 </table>
-<p>可能な解釈: 1. Meta の規模 (~$1.5T market cap) で 160M shares warrant
-(現在の AMD ~$300B 時価ベースで潜在 $30-50B、 ただし vesting 条件高で
-fair value はほぼゼロから低位) は <strong>非重要事象として materiality
-閾値以下</strong> 2. Performance-based warrant の <strong>vesting bar
-が高い</strong> ため、 受領時 fair value が極めて低く Meta の disclosure
-threshold を超えない 3. <strong>受領 warrant は資産として B/S に乗せず、
-disclosure 注記にも書かない</strong> という会計判断</p>
-<p>→ vendor financing は <strong>vendor 側 (issuer) には material
-disclosure を強いる一方、 customer 側 (recipient) には disclosure
-を強いない</strong>。 取引の <strong>両側合算でも完全な経済 footprint が
-SEC filing からは再構成できない</strong>。</p>
-<p>[claim:C-03 open, medium-high confidence]</p>
+<p>可能な解釈: 1. Meta の規模 (時価総額約 1.5 兆ドル) からすると、1.6
+億株の新株予約権 (AMD 時価約 3,000 億ドルベースで潜在 300-500
+億ドル、ただし権利確定条件が高いため公正価値は極めて低位) は
+<strong>重要事象として重要性閾値以下</strong> 2.
+業績条件付き新株予約権の <strong>権利確定ハードルが高い</strong>
+ため、受領時の公正価値が極めて低く Meta の開示閾値を超えない 3.
+<strong>受領した新株予約権は資産としてバランスシートに計上せず、開示注記にも書かない</strong>
+という会計判断</p>
+<p>→ 顧客向けファイナンスは <strong>ベンダー側 (発行者)
+には重要事象としての強制開示を要求する一方、顧客側 (受領者)
+には開示を要求しない</strong>。取引の
+<strong>両側を合算しても完全な経済的フットプリントが SEC
+提出書類からは再構成できない</strong>。</p>
+<p>[主張:C-03 未確定, 中-高信頼度]</p>
 <hr />
-</section>
-</section>
-<section id="v.-軸-d-銀行規制外の信用組成" class="level2">
-<h2>V. 軸 D — 銀行規制外の信用組成</h2>
-<section id="v.1-規制側-産業側の双方によるfragile認知" class="level3">
-<h3>V.1 規制側 + 産業側の双方による「fragile」認知</h3>
-<p><strong>規制側 (Yellen 米財務長官、 2024-02-06 FSOC 公聴会
+<h2 id="v.-軸-d-銀行規制外の信用組成">V. 軸 D —
+銀行規制外の信用組成</h2>
+<h3 id="v.1-規制側-産業側の双方による脆弱認知">V.1 規制側 +
+産業側の双方による「脆弱」認知</h3>
+<p><strong>規制側 (Janet Yellen 米財務長官、2024-02-06 FSOC 公聴会
 CHRG-118hhrg56278)</strong>:</p>
 <blockquote>
-<p>Torres (NY-15): “There has been considerable reporting about the rise
-of private credit. I am wondering if we are seeing in the American
-financial system the paradox of more regulation having the unintended
-consequence of causing less regulation.”</p>
-<p>Yellen 回答: “<strong>That naturally happens when one carves out an
-area to regulate, that there is an attempt to move activity outside that
-regulatory system, and perhaps private credit is an example of
-that.</strong>”</p>
+<p>Torres 議員 (NY 第 15 区):
+「プライベートクレジットの台頭については多くの報道がなされている。米国金融システムにおいて、規制の増加が規制対象外領域の増加という意図せぬ結果をもたらすパラドックスが起きているのではないかと疑問に思っている」</p>
+<p>Yellen の回答:
+「<strong>ある領域を規制対象として切り出すと、その規制システムの外側に活動を移す試みが自然に生じる。プライベートクレジットはおそらくその例である。</strong>」</p>
 </blockquote>
-<p><strong>産業側 (CoreWeave CEO Intrator、 2025-05-08 上院 prepared
-statement)</strong>:</p>
+<p><strong>産業側 (CoreWeave CEO Intrator、2025-05-08
+上院での用意した陳述書)</strong>:</p>
 <blockquote>
-<p>“Our expertise is in managing a complex and <strong>fragile ecosystem
-across supply chain, energy, financing, and technology
-partnerships</strong>…”</p>
+<p>「当社の専門性は、<strong>サプライチェーン・エネルギー・ファイナンス・技術提携にまたがる複雑かつ脆弱なエコシステム</strong>
+を運営することにある……」</p>
 </blockquote>
-<p>= 規制カーブアウト (Yellen) + 産業側脆弱性認知 (Intrator)
-の双方から、 AI infra 信用の規制外組成と fragile
-性が公的記録上認知済。</p>
-</section>
-<section id="v.2-bdc-ではなく-infra-specific-funds-と-abscmbs-が主要-channel" class="level3">
-<h3>V.2 BDC ではなく infra-specific funds と ABS/CMBS が主要
-channel</h3>
-<p>元 claim D-01 は「BDC<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> が AI infra 信用の主要
-channel」 と仮定したが、 edgar 経由で Blue Owl Capital Corporation
-(OBDC) FY2025 10-K (<code>0001655888-26-000010</code>) を直接読み込んで
-<strong>refute</strong>:</p>
+<p>= 規制カーブアウト (Yellen) + 産業側の脆弱性認知 (Intrator)
+の双方から、AI
+インフラ信用が規制外で組成され脆弱であることが公的記録上で認知済。</p>
+<h3 id="v.2-bdc-ではなくインフラ専用ファンドと資産担保証券-商業不動産担保証券が主要チャネル">V.2
+BDC ではなくインフラ専用ファンドと資産担保証券 /
+商業不動産担保証券が主要チャネル</h3>
+<p>当初の主張 D-01 は「BDC<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> が AI
+インフラ信用の主要チャネル」と仮定していたが、edgar 経由で Blue Owl
+Capital Corporation (OBDC) 2025 年度 年次報告書 (受理番号
+<code>0001655888-26-000010</code>) を直接読み込んで
+<strong>却下</strong>:</p>
 <ul>
-<li>OBDC 自身は AI infra portfolio を保有していない (software 中心、
-healthcare 中心)</li>
-<li>Portfolio company list 全件 scan で CoreWeave / Lambda Labs / Crusoe
-/ Nebius 等は不在</li>
-<li>Blue Owl 親会社 (NYSE:OWL) の 10-K で 3 platform が明示開示:
+<li>OBDC 自身は AI インフラポートフォリオを保有していない
+(ソフトウェア中心、ヘルスケア中心)</li>
+<li>投資先企業リスト全件をスキャンしても CoreWeave / Lambda Labs /
+Crusoe / Nebius 等は不在</li>
+<li>Blue Owl 親会社 (NYSE 上場 OWL) の年次報告書では 3
+つのプラットフォームが明示開示されている:
 <ol type="1">
-<li><strong>Credit</strong> (OBDC が所属) — direct lending</li>
-<li><strong>GP Strategic Capital</strong> — equity stakes in PE/PC
-firms</li>
-<li><strong>Real Assets</strong> — “<strong>digital infrastructure which
-focuses on acquiring, financing, developing and operating data centers
-and related digital infrastructure assets</strong>”</li>
+<li><strong>Credit</strong> (OBDC が所属) — ダイレクトレンディング</li>
+<li><strong>GP Strategic Capital</strong> — プライベート・エクイティ /
+プライベート・クレジット運営会社の持分取得</li>
+<li><strong>Real Assets</strong> —
+「<strong>データセンターおよび関連デジタルインフラ資産の取得・ファイナンス・開発・運営に焦点を当てたデジタルインフラ</strong>」</li>
 </ol></li>
 </ul>
-<p>→ AI infra 与信 channel は BDC (1) ではなく Real Assets (3) 側。
-加えて Carlyle / Brookfield の infra fund 群、 さらに
-<strong>データセンター ABS<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> / CMBS<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a></strong> が credit channel
-として残る。</p>
-<p>[claim:D-01 refined, high confidence]</p>
-</section>
-<section id="v.3-想定される伝播パス" class="level3">
-<h3>V.3 想定される伝播パス</h3>
-<p>ストレス時の transmission: 1. AI 需要 rerate → CoreWeave 等の compute
-売上 lower 2. CoreWeave が GPU 担保 SPV ローンの covenant 違反 → infra
-fund が会計ベースで mark-down 3. Blue Owl Real Assets / Brookfield infra
-fund / Carlyle infra fund の NAV<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> 下落 → fund redemption
-pressure → 短期 funding 引き上げ 4. データセンター ABS の AAA
-トランシェにも spread 拡大 5. 機関投資家 (年金 / 保険) のキャピタル ロス
-→ 規制下負担 → 株式 PT 売却</p>
+<p>→ AI インフラ与信チャネルは BDC (1) ではなく Real Assets (3)
+側。加えて Carlyle / Brookfield のインフラファンド群、さらに
+<strong>データセンター資産担保証券<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> / 商業不動産担保証券<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a></strong>
+が信用チャネルとして残る。</p>
+<p>[主張:D-01 精緻化, 高信頼度]</p>
+<h3 id="v.3-想定される伝播経路">V.3 想定される伝播経路</h3>
+<p>ストレス時の伝達: 1. AI 需要のリレート → CoreWeave
+等の計算資源売上が低下 2. CoreWeave が GPU 担保 SPV
+ローンの財務制限条項に違反 → インフラファンドが会計ベースで評価減 3.
+Blue Owl Real Assets / Brookfield インフラファンド / Carlyle
+インフラファンドの純資産価値<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a>下落 → 解約圧力 →
+短期資金調達引き上げ 4.
+データセンター資産担保証券の最上位トランシェにもスプレッド拡大 5.
+機関投資家 (年金 / 保険) のキャピタルロス → 規制下の負担 →
+株式の決済期日売却</p>
 <hr />
-</section>
-</section>
-<section id="vi.-軸-e-マクロ市場メカニクス" class="level2">
-<h2>VI. 軸 E — マクロ・市場メカニクス</h2>
-<section id="vi.1-米国コンピュータ機器投資の急増-bea-nipa-データ" class="level3">
-<h3>VI.1 米国コンピュータ機器投資の急増 (BEA NIPA データ)</h3>
-<p>FRED series <code>B935RC1Q027SBEA</code> (Private fixed investment in
-nonresidential equipment: Information processing equipment:
-<strong>Computers and peripheral equipment</strong>, 季調済年率 billion
-$):</p>
-<pre><code>date         value
-2018-Q1      118.4
-2020-Q1      115.0   (covid trough)
-2022-Q1      162.6
-2024-Q1      165.5
-2024-Q4      186.1
-2025-Q1      222.8   ← 急加速点
-2025-Q2      253.8
-2025-Q3      280.9
-2025-Q4      325.4
-2026-Q1      386.1   ← 直近、 +133% in 5 quarters</code></pre>
-<p>→ <strong>コンピュータ機器単独で 5 四半期で 2.3 倍</strong>。 dot-com
-期 (1995-2000 で約 2.5 倍) を上回る速度。</p>
-<p>加えて IPE 全体 (<code>A679RC1Q027SBEA</code>、 software 含む):
-2024-Q1 1,151B → 2026-Q1 1,565B (+36% in 8 quarters)。</p>
-<p>含意: - AI 需要が rerate 局面入りした場合、 この投資フローの急減速は
-GDP に直接 1-1.5pp 寄与減 - レバレッジ込みの infra 信用 (D 軸)
-が同時発火するため実際の金融的伝播は 2-3pp 規模</p>
-<p>[claim:E-01 confirmed, high confidence]</p>
-</section>
-<section id="vi.2-passive-index-による-ai-cluster-増幅" class="level3">
-<h3>VI.2 Passive index による AI cluster 増幅</h3>
+<h2 id="vi.-軸-e-マクロ市場メカニクス">VI. 軸 E —
+マクロ・市場メカニクス</h2>
+<h3 id="vi.1-米国コンピュータ機器投資の急増-bea-nipa-データ">VI.1
+米国コンピュータ機器投資の急増 (BEA NIPA データ)</h3>
+<p>FRED データシリーズ <code>B935RC1Q027SBEA</code>
+(非住宅機器の民間固定投資: 情報処理機器:
+<strong>コンピュータおよび周辺機器</strong>、季節調整済年率、単位 10
+億ドル):</p>
+<pre><code>日付         値
+2018 Q1      118.4
+2020 Q1      115.0   (新型コロナの底)
+2022 Q1      162.6
+2024 Q1      165.5
+2024 Q4      186.1
+2025 Q1      222.8   ← 急加速点
+2025 Q2      253.8
+2025 Q3      280.9
+2025 Q4      325.4
+2026 Q1      386.1   ← 直近、5 四半期で +133%</code></pre>
+<p>→ <strong>コンピュータ機器単独で 5 四半期で 2.3
+倍</strong>。ドットコム期 (1995-2000 で約 2.5 倍) を上回る速度。</p>
+<p>加えて情報処理機器全体
+(<code>A679RC1Q027SBEA</code>、ソフトウェア含む): 2024 Q1 1 兆 1,510
+億ドル → 2026 Q1 1 兆 5,650 億ドル (8 四半期で +36%)。</p>
+<p>含意: - AI 需要がリレート局面に入った場合、この投資フローの急減速は
+GDP に直接 1-1.5 ポイントの寄与減 - レバレッジ込みのインフラ信用 (D 軸)
+が同時発火するため、実際の金融的伝播は 2-3 ポイント規模</p>
+<p>[主張:E-01 確定, 高信頼度]</p>
+<h3 id="vi.2-パッシブインデックスによる-ai-クラスターの増幅">VI.2
+パッシブインデックスによる AI クラスターの増幅</h3>
 <p>S&amp;P 500 上位 7 銘柄 (NVIDIA / Microsoft / Apple / Alphabet /
-Amazon / Meta / Tesla = “<strong>Magnificent 7</strong>”) は index
-加重の 35%+ を占める (2025-2026 推定)。 うち 5 社 (NVIDIA, MSFT, GOOGL,
-AMZN, META) が AI capex の primary driver。</p>
-<p>米国上場株式パッシブ運用 ($21T+ 規模、 2024 ICI 集計) は上記 7 銘柄を
-index 比重で機械的に保有。 AI rerate 局面で active 売り → passive
-強制買いが一時的に dump 圧力を吸収するが、 <strong>パッシブ
-ファンドへのフロー逆転 (= 401k<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> 加入者の
-redemption)</strong> で逆方向に同じく激増。</p>
-<p>2000-2002 NASDAQ -78% drawdown 時の TECH 比率 (~30%)
+Amazon / Meta / Tesla = 「<strong>Magnificent 7</strong>」)
+はインデックス加重の 35% 以上を占める (2025-2026 推定)。うち 5 社
+(NVIDIA, Microsoft, Alphabet, Amazon, Meta) が AI
+設備投資の主要な原動力。</p>
+<p>米国上場株式のパッシブ運用 (21 兆ドル超規模、2024 年 ICI 集計) は上記
+7 銘柄をインデックス比重で機械的に保有している。AI
+リレート局面では、アクティブの売り →
+パッシブの強制買いが一時的に売り圧力を吸収するが、<strong>パッシブファンドへの資金フロー逆転
+(= 401(k)<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> 加入者の解約)</strong>
+が起きると逆方向に同じく激増する。</p>
+<p>2000-2002 年の NASDAQ で -78%
+の最大下落幅を記録した時のテック銘柄比率 (約 30%)
 を上回る集中度は歴史的最高水準。</p>
-<p>[claim:E-02 open, high confidence。 G2 ticket = index 構成 weight
-ツールが未実装で定量化未完]</p>
-</section>
-<section id="vi.3-産業外への波及経路-5-層" class="level3">
-<h3>VI.3 産業外への波及経路 — 5 層</h3>
+<p>[主張:E-02 未確定, 高信頼度。G2 チケット =
+インデックス構成ウェイトのツールが未実装で定量化未完]</p>
+<h3 id="vi.3-産業外への波及経路-5-層">VI.3 産業外への波及経路 — 5
+層</h3>
 <ol type="1">
-<li><strong>電力ユーティリティ capex</strong> — Vistra / Constellation /
-Talen / Cameco が AI 需要前提で capex 計画拡大、 一部 utility は特定
-hyperscaler tenant に経済的依存 (例: Talen Susquehanna 原発 → AWS 専用
-PPA<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a>、 Constellation Three Mile Island →
-MSFT 専用 PPA)</li>
-<li><strong>データセンター REIT<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a></strong> — DLR / EQIX
-/ IRM が hyperscaler tenant に依存 (個別 REIT で 10-25% シェア)。
-S&amp;P 500 構成銘柄、 動きは index に伝播</li>
+<li><strong>電力会社の設備投資</strong> — Vistra / Constellation / Talen
+/ Cameco が AI
+需要前提で設備投資計画を拡大、一部の電力会社は特定のハイパースケーラーをテナントとして経済的に依存している
+(例: Talen の Susquehanna 原発 → AWS 専用電力購入契約<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a>、Constellation の Three Mile Island
+→ Microsoft 専用電力購入契約)</li>
+<li><strong>データセンター不動産投資信託<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a></strong> — Digital Realty (DLR) /
+Equinix (EQIX) / Iron Mountain (IRM)
+がハイパースケーラーをテナントとして依存 (個別の REIT で 10-25%
+のシェア)。S&amp;P 500
+構成銘柄であり、値動きはインデックスへ伝播する</li>
 <li><strong>半導体製造装置・素材</strong> — ASML / Applied Materials /
-Lam Research / TEL の order backlog は AI 関連で増。 川上 (silicon wafer
-= SUMCO, Shin-Etsu)、 川下 (HBM<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> = SK Hynix, Micron,
-Samsung) で全層 AI 需要前提の capex</li>
-<li><strong>国家産業政策</strong> — CHIPS Act $52B、 EU AI Continent
-Initiative、 中国大基金 III $48B、 韓国 K-Chips、 日本 Rapidus、
-UAE/サウジ MGX/PIF の数千億ドル規模出資 — 国家信用が AI infra
-に賭けられている</li>
-<li><strong>通貨・為替</strong> — NVIDIA 海外売上比率 50%+。
-一斉ドル還流 → DXY<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> rerate。 新興国 (インド / ASEAN)
-のドル建て data center 投資は通貨ストレス時に二重打撃</li>
+Lam Research / 東京エレクトロン (TEL) の受注残は AI 関連で増加。川上
+(シリコンウェーハ = SUMCO、信越化学)、川下 (高帯域幅メモリ HBM<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> = SK hynix、Micron、Samsung)
+で全層が AI 需要前提の設備投資</li>
+<li><strong>国家産業政策</strong> — CHIPS Act 520 億ドル、EU AI
+Continent Initiative、中国の大基金 III 480 億ドル、韓国 K-Chips、日本
+Rapidus、UAE / サウジの MGX / PIF による数千億ドル規模の出資 —
+国家信用が AI インフラに賭けられている</li>
+<li><strong>通貨・為替</strong> — NVIDIA の海外売上比率 50%
+超。一斉のドル還流 → ドルインデックス (DXY<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a>)
+のリレート。新興国 (インド / ASEAN)
+のドル建てデータセンター投資は通貨ストレス時に二重打撃</li>
 </ol>
 <hr />
-</section>
-</section>
-<section id="vii.-統合-二次的リスクの伝播シナリオ" class="level2">
-<h2>VII. 統合 — 二次的リスクの伝播シナリオ</h2>
-<p>[claim:A-01] [claim:B-01] [claim:E-01] が伝播の
-<strong>発火スイッチ</strong>、 [claim:C-01/02/03] [claim:D-01]
-[claim:E-02] が <strong>増幅器</strong> として作用。
-具体的なシナリオ:</p>
-<pre><code>1. AI 需要観測の小幅な rerate
-   (例: 2026 年中盤に capex 計画の delayed 発表が 1 社で出る)
+<h2 id="vii.-統合-二次的リスクの伝播シナリオ">VII. 統合 —
+二次的リスクの伝播シナリオ</h2>
+<p>[主張:A-01] [主張:B-01] [主張:E-01] が伝播の
+<strong>発火スイッチ</strong>、 [主張:C-01/02/03] [主張:D-01]
+[主張:E-02] が <strong>増幅器</strong>
+として作用する。具体的なシナリオ:</p>
+<pre><code>1. AI 需要観測の小幅なリレート
+   (例: 2026 年中盤に設備投資計画の発表延期が 1 社で出る)
         ↓
-2. NVIDIA Q 売上ガイダンス下方修正
-   ↳ 直接 top 2 = 36% 集中 + indirect channel OpenAI も同時減速
+2. NVIDIA の四半期売上ガイダンスが下方修正
+   ↳ 直接顧客上位 2 社 = 36% の集中 + 間接チャネルの OpenAI も同時に減速
    ↳ NVDA 株価 -X%
         ↓
-3. NVDA は S&amp;P 500 の 7%+ weight
-   ↳ S&amp;P 500 自動 -X×0.07pp、 米国 401k / 年金加入者の機械的ペーパーロス [E-02]
+3. NVDA は S&amp;P 500 のウェイトの 7% 超
+   ↳ S&amp;P 500 が自動的に -X×0.07 ポイント、米国の 401(k) / 年金加入者の機械的なペーパーロス [E-02]
         ↓
-4. CoreWeave forward revenue (OpenAI $12B 含む) も rerate
-   ↳ CoreWeave SPV の covenant violation
-   ↳ 担保 GPU の secondary value 下落 [C-01 関連]
+4. CoreWeave のフォワード売上 (OpenAI 120 億ドル含む) もリレート
+   ↳ CoreWeave SPV の財務制限条項違反
+   ↳ 担保となっている GPU の流通市場価値の下落 [C-01 関連]
         ↓
-5. データセンター ABS / CMBS と Blue Owl Real Assets / Brookfield infra fund
-   の AI infra portfolio mark-down
-   ↳ infra fund NAV 下落 → fund redemption pressure → 短期 funding 引き上げ [D-01]
+5. データセンター資産担保証券 / 商業不動産担保証券と
+   Blue Owl Real Assets / Brookfield インフラファンドの AI インフラポートフォリオが評価減
+   ↳ インフラファンドの純資産価値下落 → 解約圧力 → 短期資金調達引き上げ [D-01]
         ↓
-6. Stargate 関連 project finance 起債のスプレッド拡大
+6. Stargate 関連プロジェクトファイナンス起債のスプレッド拡大
    ↳ Oracle / SoftBank の信用悪化
-   ↳ ※ Stargate は SEC 開示当事者になっていないため早期警告 signal が
-        公開市場ベースでは出にくい [C-02 monitoring gap]
+   ↳ ※ Stargate は SEC 開示当事者になっていないため、早期警告シグナルが
+        公開市場ベースでは出にくい [C-02 監視ギャップ]
         ↓
-7. データセンター REIT (DLR / EQIX) cap rate 拡大
-   ↳ 不動産系投資家 (年金 / 保険) capital loss
-   ↳ 規制下負担 → 株式 PT 売却で第二波下落
+7. データセンター REIT (DLR / EQIX) のキャップレート拡大
+   ↳ 不動産系投資家 (年金 / 保険) のキャピタルロス
+   ↳ 規制下の負担 → 決済期日に株式売却で第二波の下落
         ↓
-8. 通貨フロー (USD 還流逆転)
-   ↳ 新興国ドル建て data center 投資にも二重打撃</code></pre>
-<p><strong>伝播時間スケール</strong>: 通常の dot-com バブルは 18-24
-ヶ月で full cycle。 現在の AI cycle はレバレッジ + passive
-集中度が高いため、 ピーク → ボトムで -50% ~ -70%
-の値幅は構造的に可能。</p>
+8. 通貨フロー (米ドル還流の逆転)
+   ↳ 新興国のドル建てデータセンター投資にも二重打撃</code></pre>
+<p><strong>伝播の時間スケール</strong>: 通常のドットコムバブルは 18-24
+ヶ月で完全な周期が完了。現在の AI
+サイクルはレバレッジとパッシブ集中度が高いため、ピークから底まで -50%
+から -70% の値幅は構造的に可能。</p>
 <p><strong>「需要が真にあるか」とは独立</strong>: AI
-需要が長期的に真に伸びていても、 上記 1-8 の伝播は capex プランの
+需要が長期的に真に伸びていても、上記 1-8 の伝播は設備投資計画の
 <strong>タイミング</strong> と <strong>ペース</strong>
-の小幅変化で発火する。
-これが本研究で対象とした「二次的リスク」の本性。</p>
+の小幅な変化で発火する。これが本研究で対象とした「二次的リスク」の本性。</p>
 <hr />
-</section>
-<section id="viii.-過去のアナログ-構造同型の比較" class="level2">
-<h2>VIII. 過去のアナログ — 構造同型の比較</h2>
-<p>これらは「AI バブル」 一般論ではなく、
-<strong>個別の財務慣行の構造同型</strong> として load-bearing:</p>
+<h2 id="viii.-過去のアナログ-構造同型の比較">VIII. 過去のアナログ —
+構造同型の比較</h2>
+<p>これらは「AI
+バブル」の一般論ではなく、<strong>個別の財務慣行の構造同型</strong>
+として論証の根幹を担っている:</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -885,52 +991,53 @@ UAE/サウジ MGX/PIF の数千億ドル規模出資 — 国家信用が AI infr
 <tbody>
 <tr class="odd">
 <td><strong>Lucent 1996-2006</strong> (Lazonick &amp; March 2010)</td>
-<td>vendor financing → 顧客一斉デフォルト → 売掛+投資ダブル焦げ付き</td>
+<td>顧客向けファイナンス → 顧客の一斉デフォルト →
+売掛と投資のダブル焦げ付き</td>
 <td>NVIDIA-OpenAI, AMD-OpenAI, AMD-Meta</td>
 </tr>
 <tr class="even">
-<td><strong>WorldCom 2002 fraud</strong> (Sidak 2003)</td>
-<td>偽装 Internet traffic 報告 → 業界 over-investment → 同時破綻</td>
-<td>「需要主張の非対称影響」 全般</td>
+<td><strong>WorldCom 2002 不正会計</strong> (Sidak 2003)</td>
+<td>インターネットトラフィックの偽装報告 → 業界の過剰投資 →
+同時破綻</td>
+<td>「需要主張の非対称影響」全般</td>
 </tr>
 <tr class="odd">
-<td><strong>Cisco 2001-2022 financialization</strong> (Carpenter &amp;
-Lazonick 2023)</td>
-<td>$152B buyback 株価維持 → R&amp;D 投資不足 → 5G/IoT 競争力喪失</td>
-<td>NVIDIA buyback $50B+ 規模 (Burry 2025-11 SBC critique と直結)</td>
+<td><strong>Cisco 2001-2022 金融化</strong> (Carpenter &amp; Lazonick
+2023)</td>
+<td>1,520 億ドルの自社株買いで株価維持 → 研究開発投資不足 → 5G / IoT
+の競争力喪失</td>
+<td>NVIDIA の 500 億ドル超規模の自社株買い (Burry 2025-11
+の株式報酬批判と直結)</td>
 </tr>
 <tr class="even">
-<td><strong>2007-08 SIV / shadow banking</strong></td>
-<td>銀行 B/S 外で SIV が MBS 保有 → 流動性ストレスで銀行が reputational
-backing で取り込み</td>
+<td><strong>2007-08 SIV / シャドーバンキング</strong></td>
+<td>銀行のバランスシート外で SIV が住宅ローン担保証券を保有 →
+流動性ストレス時に銀行がレピュテーション上の支援で取り込み</td>
 <td>CoreWeave Magnetar SPV など</td>
 </tr>
 <tr class="odd">
 <td><strong>2023 SVB</strong></td>
-<td>VC エコシステム単一クラスタ依存で 1 週間崩壊</td>
-<td>hyperscaler-frontier lab cluster</td>
+<td>ベンチャーキャピタル・エコシステムの単一クラスター依存で 1
+週間で崩壊</td>
+<td>ハイパースケーラー × フロンティアラボのクラスター</td>
 </tr>
 </tbody>
 </table>
-<p>過去事例の共通点 3 つ — 本研究が AI cluster で再現を観察:</p>
+<p>過去事例の共通点 3 つ — 本研究が AI クラスターで再現を観察:</p>
 <ol type="a">
-<li><p><strong>特殊な財務慣行が局面初期に合理的に見えた</strong>: vendor
-financing は dot-com 期も 「顧客のフルサービス対応」
-と肯定的に評価された</p></li>
-<li><p><strong>集計時の不可視性</strong>: 個別 10-K
-では問題に見えないが、 cluster 集計で互依存が露わ。 AI cluster
-でも同症状 (本研究 III-V 章)</p></li>
+<li><p><strong>特殊な財務慣行が局面初期に合理的に見えた</strong>:
+顧客向けファイナンスはドットコム期にも「顧客のフルサービス対応」と肯定的に評価された</p></li>
+<li><p><strong>集計時の不可視性</strong>:
+個別の年次報告書では問題に見えないが、クラスター集計で相互依存が露わになる。AI
+クラスターでも同症状 (本研究 III-V 章)</p></li>
 <li><p><strong>ストレス時の伝播が予測より速く深かった</strong>: Lucent /
-WorldCom 連鎖は 2001-2003 で予測規模を 3-5 倍超え。 AI cluster
-はレバレッジ・passive 集中・SWF<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a>
-流入で過去より深い可能性</p></li>
+WorldCom 連鎖は 2001-2003 年で予測規模を 3-5 倍超過した。AI
+クラスターはレバレッジ・パッシブ集中・ソブリン・ウェルス・ファンド<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a>の流入で過去より深い可能性</p></li>
 </ol>
 <hr />
-</section>
-<section id="ix.-開かれた問題と-monitoring-の限界" class="level2">
-<h2>IX. 開かれた問題と monitoring の限界</h2>
-<section id="ix.1-残-3-open-claims-の検証-milestone" class="level3">
-<h3>IX.1 残 3 open claims の検証 milestone</h3>
+<h2 id="ix.-開かれた問題と監視の限界">IX. 開かれた問題と監視の限界</h2>
+<h3 id="ix.1-残り-3-つの未確定主張の検証マイルストーン">IX.1 残り 3
+つの未確定主張の検証マイルストーン</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -939,61 +1046,62 @@ WorldCom 連鎖は 2001-2003 で予測規模を 3-5 倍超え。 AI cluster
 </colgroup>
 <thead>
 <tr class="header">
-<th>Claim</th>
+<th>主張</th>
 <th>内容</th>
 <th>次の検証時期</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>A-02</strong> (refined だが未完)</td>
-<td>NVIDIA top customer 22% / 14% の identification</td>
-<td>Bernstein / Morgan Stanley の analyst report 待ち、 もしくは
-Microsoft 10-K の Azure capex / OpenAI commitment との整合性確認</td>
+<td><strong>A-02</strong> (精緻化したが未完)</td>
+<td>NVIDIA の上位顧客 22% / 14% の特定</td>
+<td>Bernstein / Morgan Stanley のアナリストレポート待ち、もしくは
+Microsoft の年次報告書における Azure 設備投資 / OpenAI
+コミットメントとの整合性確認</td>
 </tr>
 <tr class="even">
 <td><strong>C-02</strong></td>
-<td>Stargate JV の SEC 開示出現</td>
-<td>Oracle 10-Q FY2027 (2027-Q1 報告 = 2026-12-31 期) 〜 24 ヶ月
-monitoring loop</td>
+<td>Stargate 合弁の SEC 開示への出現</td>
+<td>Oracle 2027 年度 第 1 四半期報告書 (2026-12-31 期報告) 〜 24
+ヶ月の監視ループ</td>
 </tr>
 <tr class="odd">
 <td><strong>C-03</strong></td>
-<td>warrant-as-currency の片側非対称開示の一般性</td>
-<td>Meta Q2 2026 10-Q (filing 予定 ~2026-07-30) が最も近い検証</td>
+<td>通貨としての新株予約権の片側非対称開示の一般性</td>
+<td>Meta 2026 年第 2 四半期 10-Q (提出予定 2026-07-30 頃)
+が最も近い検証</td>
 </tr>
 <tr class="even">
 <td><strong>E-02</strong></td>
-<td>passive index 集中の定量化</td>
-<td>suite tool gap (G2: index 構成 weight ツール) 実装後</td>
+<td>パッシブインデックス集中の定量化</td>
+<td>suite ツールギャップ (G2: インデックス構成ウェイトのツール)
+実装後</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="ix.2-monitoring-の構造的限界" class="level3">
-<h3>IX.2 Monitoring の構造的限界</h3>
-<p>本研究が明らかにした最も重要な systemic 観察は、 <strong>AI cluster
-の commitment 全体像が SEC filing 経由で再構成不能</strong>
-であること:</p>
+<h3 id="ix.2-監視の構造的限界">IX.2 監視の構造的限界</h3>
+<p>本研究が明らかにした最も重要なシステム観察は、<strong>AI
+クラスターのコミットメント全体像が SEC
+提出書類経由では再構成不能</strong> であること:</p>
 <ul>
-<li><strong>C-01</strong>: SPV/JV のオフバランス性 →
+<li><strong>C-01</strong>: SPV / 合弁のオフバランス性 →
 連結対象から外す形</li>
-<li><strong>C-02</strong>: 開示当事者の literal 欠落 → 14 ヶ月後でも
-principals が開示しない</li>
-<li><strong>C-03</strong>: 片側非対称開示 → vendor のみ強制、 customer
-は materiality 閾値以下と判断</li>
+<li><strong>C-02</strong>: 開示当事者の字義通りの欠落 → 14
+ヶ月後でも当事者が開示しない</li>
+<li><strong>C-03</strong>: 片側非対称開示 →
+ベンダーのみ強制、顧客は重要性閾値以下と判断</li>
 </ul>
-<p>これは IMF GFSR / FSB / OFR / FRB / SEC のいずれも、 既存 disclosure
-framework のままでは捕捉できない領域。 ストレス時に <strong>早期警告
-signal が公開市場ベースで出にくい</strong> 構造を構成。</p>
-<p>新規 disclosure rule (e.g. 受領 warrant の認識基準引締め、 SPV/JV
-の連結基準引締め、 commitment 注記の段階別開示要請等) が出るまで、
-アナリスト・規制者・研究者は 「合算しても見えない 」 を所与として AI
-cluster を分析せざるを得ない。</p>
-</section>
-<section id="ix.3-suite-tool-gap-の状態" class="level3">
-<h3>IX.3 Suite tool gap の状態</h3>
-<p>本研究遂行中に発見・登録した suite tool gap
+<p>これは IMF GFSR / FSB / OFR / FRB / SEC
+のいずれも、既存の開示フレームワークのままでは捕捉できない領域である。ストレス時に
+<strong>早期警告シグナルが公開市場ベースで出にくい</strong>
+構造を構成している。</p>
+<p>新たな開示ルール (例: 受領した新株予約権の認識基準の引き締め、SPV /
+合弁の連結基準の引き締め、コミットメント注記の段階別開示要請等)
+が出るまで、アナリスト・規制者・研究者は「合算しても見えない」を所与として
+AI クラスターを分析せざるを得ない。</p>
+<h3 id="ix.3-suite-ツールギャップの状態">IX.3 Suite
+ツールギャップの状態</h3>
+<p>本研究遂行中に発見・登録した suite ツールギャップ
 (<code>~/steroid/research/suite-friction-2026-05-ai-financial-risk.md</code>):</p>
 <table>
 <colgroup>
@@ -1004,106 +1112,101 @@ cluster を分析せざるを得ない。</p>
 <thead>
 <tr class="header">
 <th>ID</th>
-<th>gap</th>
+<th>ギャップ</th>
 <th>状態</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>G1</strong></td>
-<td>SEC EDGAR 開示の体系検索</td>
-<td><strong>解消済 2026-05-05</strong> (<code>edgar</code> v0.1.0 実装、
-suite 65 番目、 spec_check 65/65 conform)</td>
+<td>SEC EDGAR 開示の体系的検索</td>
+<td><strong>解消済 2026-05-05</strong> (<code>edgar</code> v0.1.0
+実装、suite 65 番目、spec_check 65/65 適合)</td>
 </tr>
 <tr class="even">
 <td><strong>F1</strong></td>
-<td>gdelt 429 後続 query 連鎖失敗</td>
+<td>gdelt 429 後続クエリ連鎖失敗</td>
 <td><strong>解消済 2026-05-05</strong> (BaseClient に
 rate_limit_floor_seconds + 指数バックオフ追加)</td>
 </tr>
 <tr class="odd">
 <td>G2</td>
-<td>index 構成 weight 時系列</td>
+<td>インデックス構成ウェイトの時系列</td>
 <td>未着手 (E-02 完成阻害)</td>
 </tr>
 <tr class="even">
 <td>G3</td>
-<td>BIS / IMF GFSR / FSB レポート網羅検索</td>
-<td>openalex で部分代替可、 deferred</td>
+<td>BIS / IMF GFSR / FSB レポートの網羅検索</td>
+<td>openalex で部分代替可、保留</td>
 </tr>
 <tr class="odd">
 <td>F5</td>
-<td>edgar search が <code>--form</code> 必須</td>
-<td>edgar v0.2 fix 予定</td>
+<td>edgar の search が <code>--form</code> 必須</td>
+<td>edgar v0.2 修正予定</td>
 </tr>
 <tr class="even">
 <td>F6</td>
-<td>edgar submissions 直近 ~1000 件まで</td>
-<td>edgar v0.2 fix 予定</td>
+<td>edgar submissions の直近約 1,000 件まで</td>
+<td>edgar v0.2 修正予定</td>
 </tr>
 <tr class="odd">
-<td>(新発見)</td>
-<td>日本側 securities filing 検索ツール</td>
+<td>(新規発見)</td>
+<td>日本側の有価証券提出書類の検索ツール</td>
 <td>C-02 検証で必須 — SoftBank Group (TYO:9984)
-有報告書アクセス手段無し</td>
+の有価証券報告書へのアクセス手段が無い</td>
 </tr>
 </tbody>
 </table>
 <hr />
-</section>
-</section>
-<section id="x.-結論" class="level2">
-<h2>X. 結論</h2>
-<p>AI 産業の財務慣行は、 個社レベルでは合理的・正常に見える契約が、
-集計すると <strong>相互依存度を著しく高めるよう設計されている</strong>。
-これによって生じる二次的リスクは、 AI 需要・AGI
-の不確実性とは独立に存在する。</p>
+<h2 id="x.-結論">X. 結論</h2>
+<p>AI
+産業の財務慣行は、個社レベルでは合理的・正常に見える契約が、集計すると
+<strong>相互依存度を著しく高めるよう設計されている</strong>。これによって生じる二次的リスクは、AI
+需要・汎用人工知能の不確実性とは独立に存在する。</p>
 <p>本研究が一次資料 (SEC EDGAR / 議会公聴会 / FRED)
 で確認した中核所見:</p>
 <ol type="1">
-<li><strong>NVIDIA → OpenAI $100B 出資は Lucent vendor financing
-と構造同型の循環取引</strong> [confirmed]</li>
-<li><strong>AMD は OpenAI と Meta に同型の $0.01-strike 160M-share
-warrant を発行</strong>、 hyperscaler 横展開でパターン再現
-[confirmed]</li>
-<li><strong>NVIDIA datacenter 売上の 36% は top 2 直接顧客 + 売掛金の
-56% は top 3 + indirect channel で OpenAI が底上げ</strong> を NVIDIA
-自身が 10-K で literal 開示 [refined]</li>
-<li><strong>frontier model lab 5 社全てが hyperscaler 4
-社の戦略アロケーションに依存</strong>、 上院公聴会に 4 CEO が同席
-[confirmed]</li>
-<li><strong>Stargate JV ($500B) は公表 14 ヶ月後でも principals の SEC
-開示に literal 不在</strong> [refined → C-02 open monitoring loop]</li>
-<li><strong>AMD-Meta deal で vendor (AMD) は強制開示・customer (Meta)
-は無開示</strong> という disclosure asymmetry が確認 [open monitoring
-loop]</li>
-<li><strong>AI infra 信用は BDC ではなく infra-specific funds + ABS/CMBS
-が主要 channel</strong>、 銀行規制外で組成 [refined]</li>
-<li><strong>米コンピュータ機器投資は 2024Q1 → 2026Q1 で 2.3 倍</strong>
-に急増、 dot-com 期を上回る速度 [confirmed]</li>
+<li><strong>NVIDIA → OpenAI 1,000 億ドル出資は Lucent
+の顧客向けファイナンスと構造同型の循環取引</strong> [確定]</li>
+<li><strong>AMD は OpenAI と Meta に同型の行使価格 $0.01・1.6
+億株の新株予約権を発行</strong>、ハイパースケーラー横展開でパターン再現
+[確定]</li>
+<li><strong>NVIDIA データセンター売上の 36% は直接顧客上位 2 社 +
+売掛金の 56% は上位 3 社 + 間接チャネルで OpenAI が底上げ</strong> を
+NVIDIA 自身が年次報告書で字義通り開示 [精緻化]</li>
+<li><strong>フロンティアモデルラボ 5 社全てがハイパースケーラー 4
+社の戦略アロケーションに依存</strong>、上院公聴会に 4 CEO が同席
+[確定]</li>
+<li><strong>Stargate 合弁 (5,000 億ドル) は公表 14 ヶ月後でも当事者の
+SEC 開示に字義通り不在</strong> [精緻化 → C-02
+として未確定の監視ループ]</li>
+<li><strong>AMD-Meta 取引でベンダー (AMD) は強制開示・顧客 (Meta)
+は無開示</strong> という開示非対称性が確認 [未確定の監視ループ]</li>
+<li><strong>AI インフラ信用は BDC ではなくインフラ専用ファンド +
+資産担保証券 /
+商業不動産担保証券が主要チャネル</strong>、銀行規制外で組成
+[精緻化]</li>
+<li><strong>米国コンピュータ機器投資は 2024 Q1 → 2026 Q1 で 2.3
+倍</strong> に急増、ドットコム期を上回る速度 [確定]</li>
 </ol>
-<p>これらは個別には観察されているが、 集計した cluster 全体としての
-commitment 像は <strong>SEC filing 経由では再構成不能</strong>
-な構造盲点を含む。 IMF GFSR / FSB / OFR の現行 monitoring framework では
-captured できず、 新規 disclosure rule が出るまで「見えないまま」
-が所与となる。</p>
-<p>公開論争 (Burry vs NVIDIA) が確立している点は、 本研究の所見が
-arbitrary な解釈ではなく市場参加者・規制者の attention
-範囲内の論点であることを示すと同時に、 「contested confirmed」 という
-epistemic state を保つために NVIDIA 公式反論を sources_negative
-に明示計上した。</p>
+<p>これらは個別には観察されているが、集計したクラスター全体としてのコミットメント像は
+<strong>SEC 提出書類経由では再構成不能</strong> な構造的盲点を含む。IMF
+GFSR / FSB / OFR
+の現行の監視フレームワークでは捕捉できず、新たな開示ルールが出るまで「見えないまま」が所与となる。</p>
+<p>公開論争 (Burry 対 NVIDIA)
+が確立している点は、本研究の所見が恣意的な解釈ではなく市場参加者・規制者の注意範囲内の論点であることを示すと同時に、「論争中の確定」
+という認識論的状態を保つために NVIDIA
+の公式反論を「反対側の出典」として明示計上した。</p>
 <p>過去の構造同型 (Lucent / WorldCom / Cisco / 2008 SIV / SVB)
-で観察された 3 共通点 — (a) 局面初期の合理性認知、 (b)
-集計時の不可視性、 (c) ストレス時の予測超過伝播 — は AI cluster
-で再現中。 伝播時間スケール 18-24 ヶ月、 ピーク → ボトムで -50% ~ -70%
-の値幅は構造的に可能。</p>
-<p>二次的リスクは AI 需要が真にあるかとは独立。 capex プランの
+で観察された 3 つの共通点 — (a) 局面初期の合理性認知、(b)
+集計時の不可視性、(c) ストレス時の予測超過伝播 — は AI
+クラスターで再現中である。伝播の時間スケールは 18-24
+ヶ月、ピークから底まで -50% から -70% の値幅は構造的に可能。</p>
+<p>二次的リスクは AI 需要が真にあるかとは独立。設備投資計画の
 <strong>タイミング</strong> と <strong>ペース</strong>
-の小幅変化で発火する。 これが本研究の対象であり、 結論である。</p>
+の小幅な変化で発火する。これが本研究の対象であり、結論である。</p>
 <hr />
-</section>
-<section id="付録-a-主張一覧-claim-inventory" class="level2">
-<h2>付録 A — 主張一覧 (claim inventory)</h2>
+<h2 id="付録-a-主張一覧">付録 A — 主張一覧</h2>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -1114,89 +1217,88 @@ epistemic state を保つために NVIDIA 公式反論を sources_negative
 <thead>
 <tr class="header">
 <th>ID</th>
-<th>Title</th>
-<th>Status</th>
-<th>Confidence</th>
+<th>タイトル</th>
+<th>状態</th>
+<th>信頼度</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>A-01</strong></td>
-<td>NVIDIA→OpenAI $100B 循環取引</td>
-<td>confirmed</td>
-<td>high</td>
+<td>NVIDIA → OpenAI 1,000 億ドルの循環取引</td>
+<td>確定</td>
+<td>高</td>
 </tr>
 <tr class="even">
 <td><strong>A-02</strong></td>
-<td>NVIDIA datacenter 売上集中 (top 2 = 36% / AR top 3 = 56% / OpenAI
-indirect)</td>
-<td>refined</td>
-<td>medium-high</td>
+<td>NVIDIA データセンター売上の集中 (上位 2 社 = 36% / 売掛金上位 3 社 =
+56% / OpenAI 間接)</td>
+<td>精緻化</td>
+<td>中-高</td>
 </tr>
 <tr class="odd">
 <td><strong>A-03</strong></td>
-<td>AMD-OpenAI warrant 循環性</td>
-<td>confirmed</td>
-<td>high</td>
+<td>AMD-OpenAI 新株予約権の循環性</td>
+<td>確定</td>
+<td>高</td>
 </tr>
 <tr class="even">
 <td><strong>A-04</strong></td>
-<td>Meta-AMD $100B = AMD-OpenAI 同型 hyperscaler 横展開</td>
-<td>confirmed</td>
-<td>high</td>
+<td>Meta-AMD 1,000 億ドル = AMD-OpenAI
+と同型のハイパースケーラー横展開</td>
+<td>確定</td>
+<td>高</td>
 </tr>
 <tr class="odd">
 <td><strong>B-01</strong></td>
-<td>frontier lab → hyperscaler 4 社戦略依存</td>
-<td>confirmed</td>
-<td>high</td>
+<td>フロンティアラボ → ハイパースケーラー 4 社への戦略依存</td>
+<td>確定</td>
+<td>高</td>
 </tr>
 <tr class="even">
 <td><strong>C-01</strong></td>
-<td>Stargate JV のオフバランス性</td>
-<td>refined</td>
-<td>medium</td>
+<td>Stargate 合弁のオフバランス性</td>
+<td>精緻化</td>
+<td>中</td>
 </tr>
 <tr class="odd">
 <td><strong>C-02</strong></td>
-<td>Stargate SEC 開示当事者 literal 欠落 (monitoring gap)</td>
-<td>open</td>
-<td>medium-high</td>
+<td>Stargate に関する SEC 開示当事者の字義通りの欠落 (監視ギャップ)</td>
+<td>未確定</td>
+<td>中-高</td>
 </tr>
 <tr class="even">
 <td><strong>C-03</strong></td>
-<td>warrant-as-currency の vendor/customer disclosure asymmetry</td>
-<td>open</td>
-<td>medium-high</td>
+<td>通貨としての新株予約権におけるベンダー / 顧客の開示非対称性</td>
+<td>未確定</td>
+<td>中-高</td>
 </tr>
 <tr class="odd">
 <td><strong>D-01</strong></td>
-<td>AI infra 信用 → infra-specific funds + ABS/CMBS (BDC ではない)</td>
-<td>refined</td>
-<td>high</td>
+<td>AI インフラ信用 → インフラ専用ファンド + 資産担保証券 /
+商業不動産担保証券 (BDC ではない)</td>
+<td>精緻化</td>
+<td>高</td>
 </tr>
 <tr class="even">
 <td><strong>E-01</strong></td>
-<td>米 IPE 投資 5 四半期で 2.3 倍</td>
-<td>confirmed</td>
-<td>high</td>
+<td>米国の情報処理機器投資が 5 四半期で 2.3 倍</td>
+<td>確定</td>
+<td>高</td>
 </tr>
 <tr class="odd">
 <td><strong>E-02</strong></td>
-<td>passive index による AI cluster 増幅</td>
-<td>open</td>
-<td>high</td>
+<td>パッシブインデックスによる AI クラスターの増幅</td>
+<td>未確定</td>
+<td>高</td>
 </tr>
 </tbody>
 </table>
-<p>confirmed 5 / refined 3 / open 3。 各 claim の反証条件・search
-plan・update log は
-<code>~/steroid/research/ai-financial-risk/claims/&lt;axis&gt;/&lt;id&gt;.md</code>
+<p>確定 5 / 精緻化 3 / 未確定 3。各主張の反証条件・検索計画・更新ログは
+<code>~/steroid/research/ai-financial-risk/claims/&lt;軸&gt;/&lt;id&gt;.md</code>
 を参照。</p>
-</section>
-<section id="付録-b-用語集" class="level2">
-<h2>付録 B — 用語集</h2>
-<p>(本文中 <code>[^xxx]</code> 注釈の集約)</p>
+<h2 id="付録-b-用語集">付録 B — 用語集</h2>
+<p>(本文中の <code>[^xxx]</code> 注釈の集約)</p>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1210,199 +1312,202 @@ plan・update log は
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>AGI</strong> (Artificial General Intelligence)</td>
+<td><strong>汎用人工知能</strong> (AGI, Artificial General
+Intelligence)</td>
 <td>人間と同等以上の汎用知能を持つ AI</td>
 </tr>
 <tr class="even">
-<td><strong>AP</strong> (Accounts Payable)</td>
-<td>買掛金。 商品・サービスを受領済だがまだ現金支払していない債務</td>
+<td><strong>買掛金</strong> (AP, Accounts Payable)</td>
+<td>商品・サービスを受領済だがまだ現金支払していない債務</td>
 </tr>
 <tr class="odd">
-<td><strong>AR</strong> (Accounts Receivable)</td>
-<td>売掛金。 商品・サービス提供済だがまだ現金回収していない請求権</td>
+<td><strong>売掛金</strong> (AR, Accounts Receivable)</td>
+<td>商品・サービス提供済だがまだ現金回収していない請求権</td>
 </tr>
 <tr class="even">
-<td><strong>ABS</strong> (Asset-Backed Security)</td>
-<td>特定資産プール (ローン債権 / 長期 PPA 等)
+<td><strong>資産担保証券</strong> (ABS, Asset-Backed Security)</td>
+<td>特定資産プール (ローン債権 / 長期電力購入契約等)
 を担保に発行される証券</td>
 </tr>
 <tr class="odd">
-<td><strong>AUM</strong> (Assets Under Management)</td>
-<td>ファンドが運用する資産総額</td>
+<td><strong>運用資産残高</strong> (AUM, Assets Under Management)</td>
+<td>ファンドが運用する資産の総額</td>
 </tr>
 <tr class="even">
 <td><strong>BDC</strong> (Business Development Company)</td>
-<td>米 1980 投資会社法改正で創設されたファンド形態。
-中小企業向け債務性投資、 90% 配当義務</td>
+<td>米国の 1980
+年投資会社法改正で創設されたファンド形態。中小企業向け債務性投資、配当義務
+90%</td>
 </tr>
 <tr class="odd">
 <td><strong>BIS</strong> (Bank for International Settlements)</td>
-<td>国際決済銀行。 中央銀行間の国際協調機関</td>
+<td>国際決済銀行。中央銀行間の国際協調機関</td>
 </tr>
 <tr class="even">
 <td><strong>CFIUS</strong> (Committee on Foreign Investment in the
 United States)</td>
-<td>米外国投資委員会。 国家安全保障の観点で外国直接投資を審査</td>
+<td>対米外国投資委員会。国家安全保障の観点から外国直接投資を審査</td>
 </tr>
 <tr class="odd">
-<td><strong>CLEC</strong> (Competitive Local Exchange Carrier)</td>
-<td>米通信法 1996 で参入を促進された新興地域電話事業者</td>
+<td><strong>新興地域電話事業者</strong> (CLEC, Competitive Local
+Exchange Carrier)</td>
+<td>1996 年米国通信法で参入を促進された新興地域電話事業者</td>
 </tr>
 <tr class="even">
-<td><strong>CMBS</strong> (Commercial Mortgage-Backed Security)</td>
+<td><strong>商業不動産担保証券</strong> (CMBS, Commercial
+Mortgage-Backed Security)</td>
 <td>商業用不動産ローン担保証券</td>
 </tr>
 <tr class="odd">
-<td><strong>DXY</strong></td>
-<td>US Dollar Index。 主要 6 通貨に対する米ドルの加重平均</td>
+<td><strong>ドルインデックス</strong> (DXY)</td>
+<td>主要 6 通貨に対する米ドルの加重平均</td>
 </tr>
 <tr class="even">
 <td><strong>EDGAR</strong> (Electronic Data Gathering, Analysis, and
 Retrieval)</td>
-<td>米 SEC の企業開示文書電子データベース</td>
+<td>米国 SEC の企業開示文書電子データベース</td>
 </tr>
 <tr class="odd">
-<td><strong>Equity classification</strong></td>
-<td>warrant が「株主資本コンポーネント」として B/S
-の資本側に計上される会計分類</td>
+<td><strong>持分分類</strong> (equity classification)</td>
+<td>新株予約権が「株主資本構成要素」としてバランスシートの資本側に計上される会計分類</td>
 </tr>
 <tr class="even">
-<td><strong>Equity method</strong> (持分法)</td>
-<td>投資先 議決権 20-50% 保有時の会計処理。 投資先純利益 ×
+<td><strong>持分法</strong> (equity method)</td>
+<td>投資先議決権 20-50% 保有時の会計処理。投資先純利益 ×
 持分比率を投資勘定に加算</td>
 </tr>
 <tr class="odd">
 <td><strong>FRED</strong> (Federal Reserve Economic Data)</td>
-<td>セントルイス連銀の経済時系列データベース</td>
+<td>セントルイス連邦準備銀行の経済時系列データベース</td>
 </tr>
 <tr class="even">
 <td><strong>FSB</strong> (Financial Stability Board)</td>
-<td>金融安定理事会。 G20 が国際金融安定の monitoring を委ねる機関</td>
+<td>金融安定理事会。G20 が国際金融安定の監視を委ねる機関</td>
 </tr>
 <tr class="odd">
 <td><strong>FSOC</strong> (Financial Stability Oversight Council)</td>
-<td>米金融安定監督評議会。 Treasury 長官が議長を務める systemic risk
-監督機関</td>
+<td>金融安定監督評議会。米国財務長官が議長を務めるシステミックリスク監督機関</td>
 </tr>
 <tr class="even">
-<td><strong>GTM</strong> (Go-To-Market)</td>
+<td><strong>販売チャネル</strong> (GTM, Go-To-Market)</td>
 <td>製品をエンドユーザーまで届ける販売・流通戦略</td>
 </tr>
 <tr class="odd">
-<td><strong>HBM</strong> (High Bandwidth Memory)</td>
-<td>GPU 直接接続の高速メモリ。 SK Hynix / Micron / Samsung 寡占</td>
+<td><strong>高帯域幅メモリ</strong> (HBM, High Bandwidth Memory)</td>
+<td>GPU 直接接続の高速メモリ。SK hynix / Micron / Samsung の寡占</td>
 </tr>
 <tr class="even">
 <td><strong>IMF GFSR</strong> (Global Financial Stability Report)</td>
 <td>IMF が年 2 回発行する世界金融安定報告書</td>
 </tr>
 <tr class="odd">
-<td><strong>IPE</strong> (Information Processing Equipment)</td>
+<td><strong>情報処理機器</strong> (IPE, Information Processing
+Equipment)</td>
 <td>NIPA における情報処理機器投資カテゴリ</td>
 </tr>
 <tr class="even">
-<td><strong>Item 1.01</strong> (Form 8-K)</td>
-<td>“Entry into a Material Definitive Agreement” 開示義務項目</td>
+<td><strong>Form 8-K Item 1.01</strong></td>
+<td>「重要な確定契約への加入」開示義務項目</td>
 </tr>
 <tr class="odd">
-<td><strong>Item 3.02</strong> (Form 8-K)</td>
-<td>“Unregistered Sales of Equity Securities” 開示義務項目</td>
+<td><strong>Form 8-K Item 3.02</strong></td>
+<td>「未登録の持分証券の販売」開示義務項目</td>
 </tr>
 <tr class="even">
-<td><strong>Liability classification</strong></td>
-<td>warrant が「未実行義務」 として B/S
-の負債側に計上される会計分類</td>
+<td><strong>負債分類</strong> (liability classification)</td>
+<td>新株予約権が「未実行義務」としてバランスシートの負債側に計上される会計分類</td>
 </tr>
 <tr class="odd">
 <td><strong>MI450</strong></td>
-<td>AMD Instinct MI450 シリーズ。 AMD AI/HPC 向けデータセンター GPU</td>
+<td>AMD Instinct MI450 シリーズ。AMD AI / HPC 向けデータセンター
+GPU</td>
 </tr>
 <tr class="even">
-<td><strong>NAV</strong> (Net Asset Value)</td>
+<td><strong>純資産価値</strong> (NAV, Net Asset Value)</td>
 <td>ファンドの保有資産から負債を差し引いた純資産価値</td>
 </tr>
 <tr class="odd">
-<td><strong>NIPA</strong> (National Income and Product Accounts)</td>
-<td>米 BEA の四半期国民経済計算</td>
+<td><strong>国民経済計算</strong> (NIPA, National Income and Product
+Accounts)</td>
+<td>米国 BEA の四半期国民経済計算</td>
 </tr>
 <tr class="even">
 <td><strong>OFR</strong> (Office of Financial Research)</td>
-<td>米財務省下の systemic risk 研究機関</td>
+<td>米国財務省下のシステミックリスク研究機関</td>
 </tr>
 <tr class="odd">
-<td><strong>PPA</strong> (Power Purchase Agreement)</td>
+<td><strong>電力購入契約</strong> (PPA, Power Purchase Agreement)</td>
 <td>発電事業者と需要家の長期固定価格・固定数量電力契約</td>
 </tr>
 <tr class="even">
-<td><strong>Passive index investing</strong></td>
+<td><strong>パッシブインデックス運用</strong> (passive index
+investing)</td>
 <td>S&amp;P 500
 等の指数構成銘柄を加重比率通りに機械的に保有する運用</td>
 </tr>
 <tr class="odd">
-<td><strong>Private credit</strong></td>
-<td>BDC や PE 系ファンドによる企業向け直接貸付</td>
+<td><strong>プライベートクレジット</strong> (private credit)</td>
+<td>BDC やプライベート・エクイティ系ファンドによる企業向け直接貸付</td>
 </tr>
 <tr class="even">
-<td><strong>REIT</strong> (Real Estate Investment Trust)</td>
-<td>不動産投資信託。 90% 分配義務、 法人税免除</td>
+<td><strong>不動産投資信託</strong> (REIT, Real Estate Investment
+Trust)</td>
+<td>不動産投資信託。配当義務 90%、法人税免除</td>
 </tr>
 <tr class="odd">
-<td><strong>RSU</strong> (Restricted Stock Unit)</td>
-<td>一定の vesting 条件を満たすと株式に転換される付与単位</td>
+<td><strong>譲渡制限付株式</strong> (RSU, Restricted Stock Unit)</td>
+<td>一定の権利確定条件を満たすと株式に転換される付与単位</td>
 </tr>
 <tr class="even">
-<td><strong>SBC</strong> (Stock-Based Compensation)</td>
+<td><strong>株式報酬費用</strong> (SBC, Stock-Based Compensation)</td>
 <td>株式報酬費用</td>
 </tr>
 <tr class="odd">
-<td><strong>SPV</strong> (Special Purpose Vehicle)</td>
-<td>特定目的会社。 親会社の B/S
-から切り離して資産・負債を保有する別法人</td>
+<td><strong>特別目的事業体</strong> (SPV, Special Purpose Vehicle)</td>
+<td>親会社のバランスシートから切り離して資産・負債を保有する別法人</td>
 </tr>
 <tr class="even">
-<td><strong>Shadow banking</strong></td>
+<td><strong>シャドーバンキング</strong> (shadow banking)</td>
 <td>銀行ではない金融機関による貸付・信用創造活動</td>
 </tr>
 <tr class="odd">
-<td><strong>SWF</strong> (Sovereign Wealth Fund)</td>
-<td>国富ファンド。 資源輸出国 (UAE / サウジ等) の大規模投資ファンド</td>
+<td><strong>ソブリン・ウェルス・ファンド</strong> (SWF, Sovereign Wealth
+Fund)</td>
+<td>国富ファンド。資源輸出国 (UAE / サウジアラビア等)
+の大規模投資ファンド</td>
 </tr>
 <tr class="even">
-<td><strong>Triangulation</strong></td>
-<td>独立した複数情報源で同じ事実を検証する手法</td>
+<td><strong>三角測量</strong> (triangulation)</td>
+<td>独立した複数の情報源で同じ事実を検証する手法</td>
 </tr>
 <tr class="odd">
-<td><strong>Vendor financing</strong></td>
+<td><strong>顧客向けファイナンス</strong> (vendor financing)</td>
 <td>設備サプライヤーが顧客に自社設備購入のための融資・出資を提供する慣行</td>
 </tr>
 <tr class="even">
-<td><strong>Wash</strong></td>
-<td>「相殺・帳消し」の意の英語慣用句。
-投資した資金がそのまま売上として戻る循環構造</td>
+<td><strong>a wash</strong></td>
+<td>「相殺・帳消し」を意味する英語慣用句。投資した資金がそのまま売上として戻る循環構造</td>
 </tr>
 <tr class="odd">
-<td><strong>401(k) plan</strong></td>
+<td><strong>401(k) プラン</strong></td>
 <td>米国の確定拠出型企業年金</td>
 </tr>
 <tr class="even">
-<td><strong>10-K</strong></td>
-<td>米 SEC が上場企業に義務付ける年次報告書</td>
+<td><strong>Form 10-K</strong></td>
+<td>米国 SEC が上場企業に義務付ける年次報告書</td>
 </tr>
 <tr class="odd">
-<td><strong>10-Q</strong></td>
+<td><strong>Form 10-Q</strong></td>
 <td>同四半期報告書</td>
 </tr>
 <tr class="even">
-<td><strong>8-K</strong></td>
-<td>同重要事象開示 (Item 1.01 ~ 9.01 の項目別)</td>
+<td><strong>Form 8-K</strong></td>
+<td>同重要事象開示 (Item 1.01 〜 9.01 の項目別)</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="付録-c-一次資料リスト" class="level2">
-<h2>付録 C — 一次資料リスト</h2>
-<section id="sec-edgar-filings" class="level3">
-<h3>SEC EDGAR filings</h3>
+<h2 id="付録-c-一次資料リスト">付録 C — 一次資料リスト</h2>
+<h3 id="sec-edgar-提出書類">SEC EDGAR 提出書類</h3>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -1414,12 +1519,12 @@ Retrieval)</td>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Accession</th>
-<th>Filer</th>
-<th>Form</th>
-<th>Period</th>
-<th>Filed</th>
-<th>Used in</th>
+<th>受理番号</th>
+<th>提出者</th>
+<th>様式</th>
+<th>対象期間</th>
+<th>提出日</th>
+<th>利用箇所</th>
 </tr>
 </thead>
 <tbody>
@@ -1469,7 +1574,7 @@ Retrieval)</td>
 <td>10-K</td>
 <td>2025-12-31</td>
 <td>2026-01-29</td>
-<td>C-03 (deal 前)</td>
+<td>C-03 (取引前)</td>
 </tr>
 <tr class="odd">
 <td>0000950170-25-087926</td>
@@ -1497,9 +1602,7 @@ Retrieval)</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="govinfo-hearings" class="level3">
-<h3>Govinfo hearings</h3>
+<h3 id="govinfo-公聴会">govinfo 公聴会</h3>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -1509,38 +1612,35 @@ Retrieval)</td>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Package</th>
-<th>Title</th>
-<th>Date</th>
-<th>Used in</th>
+<th>パッケージ</th>
+<th>タイトル</th>
+<th>日付</th>
+<th>利用箇所</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>CHRG-118hhrg56278</td>
-<td>The Annual Report of the Financial Stability Oversight Council</td>
+<td>金融安定監督評議会の年次報告</td>
 <td>2024-02-06</td>
-<td>D-01 (Yellen testimony)</td>
+<td>D-01 (Yellen 証言)</td>
 </tr>
 <tr class="even">
 <td>CHRG-119shrg61426</td>
-<td>Winning the AI Race: Strengthening U.S. Capabilities in Computing
-and Innovation</td>
+<td>AI 競争を制する:
+コンピューティングとイノベーションにおける米国の能力強化</td>
 <td>2025-05-08</td>
-<td>B-01 (4 CEO co-testimony), D-01 (Intrator “fragile”)</td>
+<td>B-01 (4 CEO 共同証言), D-01 (Intrator「脆弱」発言)</td>
 </tr>
 <tr class="odd">
 <td>CHRG-119hhrg59906</td>
-<td>Artificial Intelligence: Examining Trends in Innovation and
-Competition</td>
+<td>人工知能: イノベーションと競争のトレンドの精査</td>
 <td>2025-04-02</td>
-<td>B-01 (concentration testimony)</td>
+<td>B-01 (集中に関する証言)</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="fred-series" class="level3">
-<h3>FRED series</h3>
+<h3 id="fred-データシリーズ">FRED データシリーズ</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1549,28 +1649,25 @@ Competition</td>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Series ID</th>
-<th>Title</th>
-<th>Used in</th>
+<th>シリーズ ID</th>
+<th>タイトル</th>
+<th>利用箇所</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>B935RC1Q027SBEA</td>
-<td>Computers and peripheral equipment, Private fixed investment</td>
+<td>コンピュータおよび周辺機器、民間固定投資</td>
 <td>E-01</td>
 </tr>
 <tr class="even">
 <td>A679RC1Q027SBEA</td>
-<td>Information processing equipment and software, Private fixed
-investment</td>
+<td>情報処理機器およびソフトウェア、民間固定投資</td>
 <td>E-01</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="学術文献" class="level3">
-<h3>学術文献</h3>
+<h3 id="学術文献">学術文献</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1580,36 +1677,32 @@ investment</td>
 <thead>
 <tr class="header">
 <th>OpenAlex ID</th>
-<th>Citation</th>
-<th>Used in</th>
+<th>引用</th>
+<th>利用箇所</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>W2111047933</td>
-<td>Lazonick, William; March, Edward (2010). “The Rise and Demise of
-Lucent Technologies.” MPRA.</td>
-<td>A-01 (Lucent analog)</td>
+<td>Lazonick, William; March, Edward (2010). 「Lucent Technologies
+の興亡」. MPRA.</td>
+<td>A-01 (Lucent アナログ)</td>
 </tr>
 <tr class="even">
 <td>W3121758159</td>
-<td>Sidak, J. Gregory (2003). “The Failure of Good Intentions: The
-WorldCom Fraud and the Collapse of American Telecommunications After
-Deregulation.” Yale Journal on Regulation.</td>
+<td>Sidak, J. Gregory (2003). 「善意の失敗: WorldCom
+不正と規制緩和後の米国通信業の崩壊」. Yale Journal on Regulation.</td>
 <td>III アナログ (WorldCom)</td>
 </tr>
 <tr class="odd">
 <td>W4322619025</td>
-<td>Carpenter, Marie; Lazonick, William (2023). “The Pursuit of
-Shareholder Value: Cisco’s Transformation from Innovation to
-Financialization.”</td>
+<td>Carpenter, Marie; Lazonick, William (2023). 「株主価値の追求: Cisco
+のイノベーションから金融化への変容」.</td>
 <td>III アナログ (Cisco)</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="第三者批判" class="level3">
-<h3>第三者批判</h3>
+<h3 id="第三者批判">第三者批判</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1626,32 +1719,30 @@ Financialization.”</td>
 <tbody>
 <tr class="odd">
 <td>Stocktwits cLPAPKIRE9e</td>
-<td>~2025-11-25</td>
-<td>Burry: “suspicious revenue recognition… picture of fraud, not a
-flywheel”</td>
+<td>2025-11-25 頃</td>
+<td>Burry: 「疑わしい収益認識……フライホイールではなく不正の絵図」</td>
 </tr>
 <tr class="even">
 <td>TechCrunch</td>
 <td>2025-11-27</td>
-<td>Burry: AI customers “funded by their dealers” + Substack “Cassandra
-Unchained”</td>
+<td>Burry: AI 顧客は「ディーラーによって資金供給されている」+
+Substack「Cassandra Unchained」</td>
 </tr>
 <tr class="odd">
 <td>Benzinga / IBTimes</td>
-<td>2026-03-10 ~ 2026-03-12</td>
-<td>Burry: “$150M to block AMD… mafia-like, should be an antitrust
-case”</td>
+<td>2026-03-10 〜 2026-03-12</td>
+<td>Burry: 「1.5 億ドルで AMD
+を排除……マフィア的、独占禁止法事案であるべき」</td>
 </tr>
 <tr class="even">
-<td>NVIDIA 7-page memo</td>
-<td>~2025-11 末</td>
-<td>公式反論: SBC 計算 ~$20B 過大、 RSU 税混入</td>
+<td>NVIDIA の 7 ページのメモ</td>
+<td>2025-11 末頃</td>
+<td>公式反論: 株式報酬計算が約 200
+億ドル過大、譲渡制限付株式の税金が混入</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="報道-gdelt-corpus" class="level3">
-<h3>報道 (gdelt corpus)</h3>
+<h3 id="報道-gdelt-コーパス">報道 (gdelt コーパス)</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1660,8 +1751,8 @@ case”</td>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Source</th>
-<th>Date</th>
+<th>出典</th>
+<th>日付</th>
 <th>内容</th>
 </tr>
 </thead>
@@ -1669,17 +1760,18 @@ case”</td>
 <tr class="odd">
 <td>Irish Times</td>
 <td>2025-09-23</td>
-<td>NVIDIA→OpenAI $100B 出資条件、 MIT Cusumano “kind of a wash”</td>
+<td>NVIDIA → OpenAI 1,000 億ドル出資の条件、MIT
+Cusumano「ある種の相殺」</td>
 </tr>
 <tr class="even">
 <td>TechRadar</td>
 <td>2025-09-04</td>
-<td>NVIDIA datacenter 売上 50%+ が 3 顧客 / 1 社単独 20%+</td>
+<td>NVIDIA データセンター売上 50% 超を 3 顧客 / 1 社単独で 20% 超</td>
 </tr>
 <tr class="odd">
-<td>upi.com / proactiveinvestors / techradar 等 20 sources</td>
-<td>2026-02-24 ~ 27</td>
-<td>Meta-AMD 6GW deal 公表報道</td>
+<td>upi.com / proactiveinvestors / techradar 等 20 の出典</td>
+<td>2026-02-24 〜 27</td>
+<td>Meta-AMD 6 GW 取引の公表報道</td>
 </tr>
 </tbody>
 </table>
@@ -1687,115 +1779,111 @@ case”</td>
 <p><strong>研究プロジェクト場所</strong>:
 <code>~/steroid/research/ai-financial-risk/</code>
 <strong>方法論</strong>: <code>~/steroid/research/METHODOLOGY.md</code>
-<strong>Suite tool gap ticket</strong>:
+<strong>Suite ツールギャップチケット</strong>:
 <code>~/steroid/research/suite-friction-2026-05-ai-financial-risk.md</code></p>
-<p>(End of report)</p>
-</section>
-</section>
-</section>
+<p>(レポート 終)</p>
 <aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>Artificial General Intelligence。
-人間と同等以上の汎用知能を持つ AI。 学術論争中の概念で、
-達成時期について業界内コンセンサスはない。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>循環的取引 (round-tripping)。 同一資金が出資 → 売上 →
-出資 で循環し、
-個社財務諸表上では独立した取引に見えるが集計すると相殺される構造。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>シャドーバンキング (shadow banking)。
-銀行ではない金融機関 (BDC / プライベートクレジット ファンド / SPV /
-マネーマーケット ファンド等) が貸付や信用創造を行う活動。 銀行規制
-(Basel III、 OCC 監督等) の対象外。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Vendor financing。 設備サプライヤーが顧客に対し、
-自社設備購入のための融資・出資を提供する慣行。 2000 年前後 dot-com 期に
-Lucent / Nortel が大規模に実施し、
-顧客一斉デフォルトで売掛・投資双方を焦げ付かせた前例がある。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>A wash。 「相殺・帳消し」 の意の英語慣用句。
-投資した資金がそのまま売上として戻る循環構造を表す。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>Form 10-K。 米 SEC が上場企業に義務付ける年次報告書。
-Risk Factors / MD&amp;A / 財務諸表 + 注記 / 関連当事者開示
-を含む包括開示文書。 通常 100-300 ページ。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>Accounts Receivable (売掛金)。
-商品・サービス提供済だがまだ現金回収していない請求権。
-顧客がデフォルトすると貸倒で損失計上。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>Warrant (新株予約権)。
-一定価格で発行会社の株式を購入する権利。 strike $0.01
-のように極めて低い行使価のものは実質的に無償交付に近い。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>NIPA (National Income and Product Accounts)。
-米商務省経済分析局 (BEA) が四半期発表する国民経済計算。
-GDP・固定投資・雇用所得などを掲載。<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>Private credit (プライベートクレジット)。 BDC や PE
-系ファンドが企業に直接貸付ける融資形態。 銀行融資の代替として 2010
-年代から急拡大、 2024 年時点で全米 AUM[^aum] ~$2T 規模。<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>Passive index investing。
-ファンドマネージャーの能動的銘柄選択ではなく、 S&amp;P 500
-等の指数構成銘柄を加重比率通りに機械的に保有する運用。 米国上場株式の
-~$21T を運用 (2024 ICI 集計)。<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>汎用人工知能 (Artificial General
+Intelligence)。人間と同等以上の汎用知能を持つ
+AI。学術論争中の概念で、達成時期について業界内コンセンサスはない。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>循環的取引 (round-tripping)。同一資金が「出資 → 売上 →
+出資」と循環し、個社財務諸表上では独立した取引に見えるが集計すると相殺される構造。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>シャドーバンキング (shadow
+banking)。銀行ではない金融機関 (BDC / プライベートクレジット ファンド /
+SPV / マネー・マーケット・ファンド等)
+が貸付や信用創造を行う活動。銀行規制 (Basel III、米通貨監督局 OCC
+監督等) の対象外。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>顧客向けファイナンス (vendor
+financing)。設備サプライヤーが顧客に対し、自社設備購入のための融資・出資を提供する慣行。2000
+年前後のドットコム期に Lucent / Nortel
+が大規模に実施し、顧客の一斉デフォルトで売掛と投資の双方を焦げ付かせた前例がある。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>「相殺」「帳消し」を意味する英語慣用句 (a
+wash)。投資した資金がそのまま売上として戻る循環構造を表す。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>年次報告書 (Form 10-K)。米国 SEC
+が上場企業に義務付ける年次開示書類。リスクファクター / 経営陣による分析
+(MD&amp;A) / 財務諸表と注記 / 関連当事者開示 を含む包括開示文書。通常
+100-300 ページ。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>売掛金 (Accounts Receivable,
+AR)。商品・サービス提供済だがまだ現金回収していない請求権。顧客がデフォルトすると貸倒で損失計上。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>新株予約権
+(warrant)。一定価格で発行会社の株式を購入する権利。行使価格 $0.01
+のように極めて低いものは実質的に無償交付に近い。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>国民経済計算 (NIPA, National Income and Product
+Accounts)。米商務省経済分析局 (BEA)
+が四半期発表する国民経済計算。GDP・固定投資・雇用所得などを掲載。<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>プライベートクレジット (private credit)。BDC
+やプライベート・エクイティ系ファンドが企業に直接貸付ける融資形態。銀行融資の代替として
+2010 年代から急拡大、2024 年時点で全米運用資産 (AUM[^aum]) は約 2
+兆ドル規模。<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>パッシブインデックス運用 (passive index
+investing)。ファンドマネージャーの能動的銘柄選択ではなく、S&amp;P 500
+等の指数構成銘柄を加重比率通りに機械的に保有する運用。米国上場株式の約
+21 兆ドルを運用 (2024 年 ICI 集計)。<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn12"><p>EDGAR (Electronic Data Gathering, Analysis, and
-Retrieval)。 米 SEC が運営する企業開示文書の電子データベース。 1993
-年運用開始、 米国上場企業の 10-K / 10-Q / 8-K / 13F 等が公開される。<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn13"><p>Accounts Payable (買掛金)。
-商品・サービスを受領済だがまだ現金支払していない債務。<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn14"><p>Triangulation。
-独立した複数の情報源で同じ事実を検証する手法。 一致すれば信頼度上がる、
-食い違えば独立性確保 = 検証の意味あり。<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn15"><p>Competitive Local Exchange Carrier。 米通信法 1996
-で参入を促進された新興地域電話事業者。 dot-com 期に大規模設備投資し、
-2001-2003 期に大量倒産。<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn16"><p>Stock-Based Compensation。 株式報酬費用。
-役職員に付与する RSU や stock option の費用。 GAAP
-では費用計上されるが、 既存株主から見ると希薄化を伴う。<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn17"><p>Restricted Stock Unit。 一定の vesting 条件 (時間経過、
-業績達成等) を満たすと株式に転換される付与単位。<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn18"><p>AMD Instinct MI450 シリーズ。 AMD の AI/HPC
-向けデータセンター GPU。 2025-2026 主力製品。<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn19"><p>Form 8-K Item 1.01 “Entry into a Material Definitive
-Agreement”。 上場企業が重要な契約を締結したときの開示義務項目。<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn20"><p>Form 8-K Item 3.02 “Unregistered Sales of Equity
-Securities”。 SEC 登録なしで発行した株式・新株予約権の開示義務項目。<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn21"><p>Liability classification (負債分類)。 warrant が
-“未実行義務” として B/S の負債側に計上される会計分類。 公正価値の変動が
-P&amp;L に影響する。<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn22"><p>Equity classification (資本分類)。 warrant
-が「株主資本コンポーネント」として B/S の資本側に計上される会計分類。
-公正価値変動が P&amp;L に影響しない (希薄化のみ)。<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn23"><p>Go-To-Market。
-製品をエンドユーザーまで届ける販売・流通戦略。 hyperscaler が cloud
-経由でモデルを再販する場合、 lab から見ると hyperscaler は重要 GTM
-経路。<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn24"><p>持分法 (equity method, ASC 323 / IFRS 28)。
-投資先の議決権 20-50% を保有する場合の会計処理。 投資先の純利益 ×
-持分比率を投資勘定に加算 (P&amp;L 反映)、
-連結子会社のように個別資産・負債は計上しない。<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn25"><p>BDC (Business Development Company)。 米 1980
-投資会社法改正で創設されたファンド形態。 中小企業向け債務性投資が主、
-90% 配当義務、 一定の SEC 規制下にある。<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn26"><p>ABS (Asset-Backed Security)。 特定資産プール
-(自動車ローン / クレジットカード債権 / 学生ローン / データセンター長期
-PPA 等) を担保に発行される証券。<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn27"><p>CMBS (Commercial Mortgage-Backed Security)。
-商業用不動産ローンを担保に発行される証券。
-データセンター建物が対象になる場合多。<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn28"><p>Net Asset Value (純資産価値)。
-ファンドの保有資産から負債を差し引いた値。 投資家への返済単位。<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn29"><p>401(k) plan。 米国の確定拠出型企業年金。
-加入者が選んだファンドで運用、 退職後に取り崩す。 大多数が S&amp;P 500
-連動の passive index ファンドを選択。<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn30"><p>Power Purchase Agreement (電力購入契約)。
-発電事業者と需要家が長期 (10-30 年)
+Retrieval)。米国 SEC が運営する企業開示文書の電子データベース。1993
+年運用開始、米国上場企業の 10-K / 10-Q / 8-K / 13F 等が公開される。<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>買掛金 (Accounts Payable,
+AP)。商品・サービスを受領済だがまだ現金支払していない債務。<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>三角測量
+(triangulation)。独立した複数の情報源で同じ事実を検証する手法。一致すれば信頼度が上がる、食い違えば独立性が確保されたことになり検証として意味がある。<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>新興地域電話事業者 (CLEC, Competitive Local Exchange
+Carrier)。1996
+年米国通信法で参入を促進された新興地域電話事業者。ドットコム期に大規模な設備投資を行い、2001-2003
+年に大量倒産した。<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>株式報酬費用 (SBC, Stock-Based
+Compensation)。役職員に付与する譲渡制限付株式や株式オプションの費用。GAAP
+では費用計上されるが、既存株主から見ると希薄化を伴う。<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>譲渡制限付株式 (RSU, Restricted Stock
+Unit)。一定の権利確定条件 (時間経過、業績達成等)
+を満たすと株式に転換される付与単位。<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>AMD Instinct MI450 シリーズ。AMD の AI / HPC
+向けデータセンター GPU。2025-2026 年の主力製品。<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>Form 8-K Item 1.01
+「重要な確定契約への加入」。上場企業が重要な契約を締結したときの開示義務項目。<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>Form 8-K Item 3.02 「未登録の持分証券の販売」。SEC
+登録なしで発行した株式・新株予約権の開示義務項目。<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>負債分類 (liability
+classification)。新株予約権が「未実行義務」としてバランスシートの負債側に計上される会計分類。公正価値の変動が損益に影響する。<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>持分分類 (equity
+classification)。新株予約権が「株主資本構成要素」としてバランスシートの資本側に計上される会計分類。公正価値変動が損益に影響しない
+(希薄化のみ)。<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>販売チャネル (GTM,
+Go-To-Market)。製品をエンドユーザーまで届ける販売・流通戦略。ハイパースケーラーがクラウド経由でモデルを再販する場合、ラボから見るとハイパースケーラーは重要な販売チャネル経路。<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>持分法 (equity method, ASC 323 / IFRS
+28)。投資先の議決権 20-50% を保有する場合の会計処理。投資先の純利益 ×
+持分比率を投資勘定に加算
+(損益に反映)、連結子会社のように個別資産・負債は計上しない。<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>BDC (Business Development Company)。米国の 1980
+年投資会社法改正で創設されたファンド形態。中小企業向けの債務性投資が主、配当義務
+90%、一定の SEC 規制下にある。<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>資産担保証券 (ABS, Asset-Backed
+Security)。特定資産プール (自動車ローン / クレジットカード債権 /
+学生ローン / データセンターの長期電力購入契約等)
+を担保に発行される証券。<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>商業不動産担保証券 (CMBS, Commercial Mortgage-Backed
+Security)。商業用不動産ローンを担保に発行される証券。データセンター建物が対象になる場合が多い。<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>純資産価値 (NAV, Net Asset
+Value)。ファンドの保有資産から負債を差し引いた値。投資家への返済単位。<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>401(k)
+プラン。米国の確定拠出型企業年金。加入者が選んだファンドで運用、退職後に取り崩す。大多数が
+S&amp;P 500 連動のパッシブインデックスファンドを選択。<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>電力購入契約 (PPA, Power Purchase
+Agreement)。発電事業者と需要家が長期 (10-30 年)
 固定価格・固定数量で電力を取引する契約。<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn31"><p>Real Estate Investment Trust (不動産投資信託)。
-不動産投資から得た収益の 90% 以上を投資家に分配する義務を負う代わりに、
-法人税が免除される構造。<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn32"><p>High Bandwidth Memory。 GPU 直接接続の高速メモリ。
-NVIDIA / AMD AI チップに必須、 SK Hynix / Micron / Samsung の 3
-社寡占。<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn33"><p>US Dollar Index。 主要 6 通貨 (EUR / JPY / GBP / CAD /
-SEK / CHF) に対する米ドルの加重平均。<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn34"><p>Sovereign Wealth Fund (国富ファンド)。 主に資源輸出国
-(UAE / サウジ / ノルウェー / シンガポール 等)
-が外貨準備の運用先として運営する大規模投資ファンド。 MGX (UAE)、 PIF
-(サウジ) 等が AI 関連投資に積極的。<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>不動産投資信託 (REIT, Real Estate Investment
+Trust)。不動産投資から得た収益の 90%
+以上を投資家に分配する義務を負う代わりに、法人税が免除される構造。<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>高帯域幅メモリ (HBM, High Bandwidth Memory)。GPU
+に直接接続される高速メモリ。NVIDIA / AMD の AI チップに必須、SK hynix /
+Micron / Samsung の 3 社寡占。<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>ドルインデックス (DXY)。主要 6 通貨 (EUR / JPY / GBP /
+CAD / SEK / CHF) に対する米ドルの加重平均。<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>ソブリン・ウェルス・ファンド (SWF, Sovereign Wealth
+Fund)。主に資源輸出国 (UAE / サウジアラビア / ノルウェー / シンガポール
+等) が外貨準備の運用先として運営する大規模投資ファンド。MGX (UAE)、PIF
+(サウジアラビア) 等が AI 関連投資に積極的。<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
 </body>
